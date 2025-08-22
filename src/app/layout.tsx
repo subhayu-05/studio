@@ -21,10 +21,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></link>
       </head>
-      <body className="font-body antialiased min-h-screen flex flex-col">
+      <body className="font-body antialiased min-h-screen flex">
         <AppProviders>
           <Header />
-          <main className="flex-grow">
+          <main className="flex-grow p-4 md:p-8 overflow-auto">
             {children}
           </main>
           <Toaster />

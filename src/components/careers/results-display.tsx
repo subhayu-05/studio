@@ -11,9 +11,9 @@ import { ResultsSkeleton } from "./results-skeleton";
 
 function SectionCard({ icon, title, children }: { icon: React.ReactNode, title: string, children: React.ReactNode }) {
     return (
-        <Card className="shadow-lg bg-card/80 backdrop-blur-sm border-border/20">
+        <Card className="shadow-lg bg-card border">
             <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-                <div className="p-3 bg-primary/10 rounded-full">{icon}</div>
+                <div className="p-3 bg-primary/10 rounded-full text-primary">{icon}</div>
                 <CardTitle>{title}</CardTitle>
             </CardHeader>
             <CardContent>
@@ -46,18 +46,19 @@ export function ResultsDisplay() {
     
     return (
         <div className="container mx-auto max-w-7xl px-4 py-12">
-            <div className="text-center mb-12">
+            <div className="mb-12">
                 <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Your Personalized Career Report</h1>
-                <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+                <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
                     Powered by AI, here are career insights tailored to your unique profile and aspirations.
                 </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                <div className="lg:col-span-2 space-y-8">
+                <div className="lg:col-span-3 space-y-8">
                     <IkigaiVisualization />
-
-                    <SectionCard icon={<Briefcase className="w-8 h-8 text-primary"/>} title="Recommended Career Pathways">
+                </div>
+                 <div className="lg:col-span-2 space-y-8">
+                    <SectionCard icon={<Briefcase className="w-8 h-8"/>} title="Recommended Career Pathways">
                          <Accordion type="single" collapsible className="w-full">
                             {careerSuggestions.careerPathways.map((path, index) => (
                                 <AccordionItem value={`item-${index}`} key={index}>
@@ -70,7 +71,7 @@ export function ResultsDisplay() {
                         </Accordion>
                     </SectionCard>
 
-                     <SectionCard icon={<Lightbulb className="w-8 h-8 text-primary"/>} title="Unconventional Career Options">
+                     <SectionCard icon={<Lightbulb className="w-8 h-8"/>} title="Unconventional Career Options">
                         <p className="text-muted-foreground mb-4">Thinking outside the box, here are some unique paths that might suit you:</p>
                         <ul className="space-y-4">
                             {alternativeCareers?.alternativeCareers.map((career, index) => (
@@ -84,7 +85,7 @@ export function ResultsDisplay() {
                 </div>
                 
                 <div className="lg:col-span-1 space-y-8 sticky top-24">
-                    <SectionCard icon={<User className="w-8 h-8 text-primary"/>} title="Your Profile Summary">
+                    <SectionCard icon={<User className="w-8 h-8"/>} title="Your Profile Summary">
                         <div className="space-y-2 text-sm">
                             <p><strong>MBTI Type:</strong> <span className="font-semibold text-primary">{formData.mbtiType.toUpperCase()}</span></p>
                             <p><strong>Academics:</strong> {formData.academicPerformance}</p>
@@ -93,19 +94,19 @@ export function ResultsDisplay() {
                         </div>
                     </SectionCard>
 
-                    <SectionCard icon={<BookOpen className="w-8 h-8 text-primary"/>} title="Relevant Courses">
+                    <SectionCard icon={<BookOpen className="w-8 h-8"/>} title="Relevant Courses">
                         <ul className="list-disc list-inside space-y-2 text-muted-foreground">
                             {careerSuggestions.relevantCourses.map((course, index) => <li key={index}>{course}</li>)}
                         </ul>
                     </SectionCard>
 
-                    <SectionCard icon={<Award className="w-8 h-8 text-primary"/>} title="Scholarship Opportunities">
+                    <SectionCard icon={<Award className="w-8 h-8"/>} title="Scholarship Opportunities">
                         <ul className="list-disc list-inside space-y-2 text-muted-foreground">
                             {careerSuggestions.scholarshipOpportunities.map((scholarship, index) => <li key={index}>{scholarship}</li>)}
                         </ul>
                     </SectionCard>
 
-                    <SectionCard icon={<TrendingUp className="w-8 h-8 text-primary"/>} title="Demand Forecasts">
+                    <SectionCard icon={<TrendingUp className="w-8 h-8"/>} title="Demand Forecasts">
                         <ul className="list-disc list-inside space-y-2 text-muted-foreground">
                             {careerSuggestions.demandForecasts.map((forecast, index) => <li key={index}>{forecast}</li>)}
                         </ul>

@@ -14,70 +14,76 @@ const navItems = [
   { href: '/chatbot', label: 'ChatBot' },
 ];
 
-export function Header() {
+function NavLinks({ isMobile = false }: { isMobile?: boolean }) {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const NavLinks = ({ className }: { className?: string }) => (
-    <nav className={cn('flex items-center gap-4', className)}>
+  return (
+    <nav className={cn("flex flex-col gap-2", isMobile ? "items-start" : "items-stretch")}>
       {navItems.map((item) => (
-        <Link
+        <Button
           key={item.href}
-          href={item.href}
-          onClick={() => setIsMobileMenuOpen(false)}
-          className={cn(
-            'text-sm font-medium transition-colors hover:text-primary',
-            pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-          )}
+          asChild
+          variant={pathname === item.href ? "secondary" : "ghost"}
+          className="justify-start"
         >
-          {item.label}
-        </Link>
+          <Link
+            href={item.href}
+          >
+            {item.label}
+          </Link>
+        </Button>
       ))}
     </nav>
   );
+}
+
+export function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        <Link href="/" className="mr-6 flex items-center gap-2">
+    <>
+      <aside className="hidden md:flex flex-col w-64 border-r bg-background p-4 gap-6">
+        <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-4">
           <Compass className="h-6 w-6 text-primary" />
-          <span className="font-bold">CareerCompass AI</span>
+          <span>CareerCompass AI</span>
         </Link>
-        
-        <div className="hidden md:flex flex-grow items-center">
-          <NavLinks />
-        </div>
-
-        <div className="flex flex-1 items-center justify-end gap-2">
-          <Button asChild className="hidden md:inline-flex">
+        <NavLinks />
+        <div className="mt-auto">
+           <Button asChild className="w-full">
             <Link href="/get-started">Get Started</Link>
           </Button>
-          <div className="md:hidden">
-            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-5 w-5" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right">
-                <div className="p-4">
-                  <Link href="/" className="mr-6 flex items-center gap-2 mb-8">
+        </div>
+      </aside>
+
+      <header className="md:hidden sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-16 items-center justify-between">
+          <Link href="/" className="flex items-center gap-2">
+            <Compass className="h-6 w-6 text-primary" />
+            <span className="font-bold">CareerCompass AI</span>
+          </Link>
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full max-w-xs">
+               <div className="p-4">
+                  <Link href="/" className="flex items-center gap-2 font-bold text-lg mb-8">
                     <Compass className="h-6 w-6 text-primary" />
-                    <span className="font-bold">CareerCompass AI</span>
+                    <span>CareerCompass AI</span>
                   </Link>
                   <div className="flex flex-col gap-4">
-                    <NavLinks className="flex-col !items-start" />
+                    <NavLinks isMobile />
                     <Button asChild className="w-full mt-4">
                       <Link href="/get-started">Get Started</Link>
                     </Button>
                   </div>
                 </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+            </SheetContent>
+          </Sheet>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <div className="container mx-auto px-4 py-12 md:py-24">
       <section className="text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary">
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
           Find Your Future with CareerCompass AI
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
