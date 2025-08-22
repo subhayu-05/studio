@@ -91,7 +91,7 @@ Based on the student's profile below, generate a personalized career guidance re
 4.  **Scholarship & Financial Aid Suggestions:** If financial capacity is 'Low', list relevant scholarship categories (e.g., merit-based, need-based, skill-based). Otherwise, keep this section brief.
 5.  **IKIGAI Alignment:** Explain how the suggested careers create a harmonious balance between what the student loves, is good at, what the world needs, and what they can be paid for.
 6.  **Motivational Closing Note:** End with an inspiring and supportive message to empower the student on their journey.
-7.  **Other Fields:** Also populate `relevantCourses`, `demandForecasts`, `scholarshipOpportunities` based on the generated content for backward compatibility.
+7.  **Other Fields:** Also populate 'relevantCourses', 'demandForecasts', 'scholarshipOpportunities' based on the generated content for backward compatibility.
 
 Format the output strictly as a JSON object matching the GenerateCareerSuggestionsOutputSchema.
 `,
