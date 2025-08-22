@@ -1,5 +1,4 @@
 
-
 import { AuthLayout } from "@/components/common/auth-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Search } from "lucide-react";

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ import { useAssessment } from '@/context/assessment-context';
 import { IkigaiVisualization } from '@/components/careers/ikigai-visualization';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/auth-context';
+import { AuthLayout } from '@/components/common/auth-layout';
 
 const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, status: 'Completed' | 'Pending', href: string, icon: LucideIcon }) => (
   <Link href={href}>
@@ -26,8 +28,7 @@ const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, st
   </Link>
 );
 
-
-export default function DashboardPage() {
+function DashboardContent() {
   const { formData } = useAssessment();
   const { user } = useAuth();
   const [greeting, setGreeting] = useState('');
@@ -102,4 +103,12 @@ export default function DashboardPage() {
       </div>
     </div>
   );
+}
+
+export default function DashboardPage() {
+    return (
+        <AuthLayout>
+            <DashboardContent />
+        </AuthLayout>
+    )
 }
