@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -49,13 +50,13 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md bg-card/60 backdrop-blur-sm">
+      <Card className="w-full max-w-md bg-card/80 backdrop-blur-lg shadow-2xl">
         <CardHeader className="text-center">
-          <div className="flex justify-center items-center gap-2 mb-4">
+          <div className="flex justify-center items-center gap-2 mb-4 mx-auto">
              <Compass className="h-8 w-8 text-primary" />
-             <h1 className="text-3xl font-bold">CareerCompass AI</h1>
+             <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent/80">CareerCompass AI</h1>
           </div>
-          <CardTitle className="text-2xl">Welcome Back</CardTitle>
+          <CardTitle className="text-2xl font-semibold">Welcome Back</CardTitle>
           <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -86,7 +87,7 @@ export function LoginPage() {
             {error && <p className="text-sm font-medium text-destructive">{error}</p>}
             <Button
               type="submit"
-              className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl"
+              className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
               aria-label="Login to your Pathfinder account"
             >
               <LogIn className="mr-2 h-5 w-5" />
@@ -95,12 +96,12 @@ export function LoginPage() {
           </form>
           <div className="my-4 flex items-center">
             <Separator className="flex-grow" />
-            <span className="mx-4 text-xs text-muted-foreground">OR</span>
+            <span className="mx-4 text-xs text-muted-foreground uppercase">OR</span>
             <Separator className="flex-grow" />
           </div>
           <Button
             variant="outline"
-            className="w-full"
+            className="w-full hover:bg-accent/20 transition-all duration-300"
             onClick={handleGoogleLogin}
             aria-label="Continue with Google"
           >
