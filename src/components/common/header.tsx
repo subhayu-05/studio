@@ -1,17 +1,20 @@
+
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass, Menu, X, Sun, Moon } from 'lucide-react';
+import { Compass, Menu, X, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 
 const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/careers', label: 'Careers' },
-  { href: '/chatbot', label: 'ChatBot' },
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/assessments', label: 'My Assessments', icon: ClipboardList },
+  { href: '/careers', label: 'Full Pathway', icon: GraduationCap },
+  { href: '/scholarships', label: 'Scholarships', icon: School },
+  { href: '/chatbot', label: 'Chat with Mentor', icon: MessageSquare },
 ];
 
 function NavLinks({ isMobile = false, onLinkClick }: { isMobile?: boolean, onLinkClick?: () => void }) {
@@ -28,8 +31,10 @@ function NavLinks({ isMobile = false, onLinkClick }: { isMobile?: boolean, onLin
         >
           <Link
             href={item.href}
+            className="flex items-center gap-3"
           >
-            {item.label}
+            <item.icon className="w-5 h-5" />
+            <span>{item.label}</span>
           </Link>
         </Button>
       ))}
@@ -41,6 +46,7 @@ function ThemeToggle() {
     const [theme, setTheme] = useState('light');
 
     useEffect(() => {
+        // Use effect to avoid hydration mismatch
         const storedTheme = localStorage.getItem('theme') || 'light';
         setTheme(storedTheme);
     }, []);
@@ -72,14 +78,14 @@ export function Header() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col w-64 border-r bg-card/50 backdrop-blur-sm p-4 gap-6 h-screen sticky top-0">
+      <aside className="hidden md:flex flex-col w-72 border-r bg-card/50 backdrop-blur-sm p-4 gap-6 h-screen sticky top-0">
         <Link href="/" className="flex items-center gap-2.5 font-bold text-xl mb-4 text-foreground">
           <Compass className="h-7 w-7 text-primary" />
-          <span>CareerCompass</span>
+          <span>CareerCompass AI</span>
         </Link>
         <NavLinks />
-        <div className="mt-auto space-y-4">
-           <Button asChild size="lg" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <div className="mt-auto flex items-center justify-between">
+           <Button asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300">
             <Link href="/get-started">Get Started</Link>
           </Button>
           <ThemeToggle />
@@ -109,8 +115,8 @@ export function Header() {
                   <div className="flex flex-col gap-4">
                     <NavLinks isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
                   </div>
-                   <div className="mt-auto space-y-4">
-                        <Button asChild className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
+                   <div className="mt-auto flex items-center justify-between">
+                        <Button asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
                             <Link href="/get-started" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
                         </Button>
                         <ThemeToggle />

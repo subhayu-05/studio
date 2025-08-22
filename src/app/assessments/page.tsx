@@ -1,0 +1,16 @@
+
+import { AssessmentForm } from "@/components/get-started/assessment-form";
+
+export default function AssessmentsPage() {
+  return (
+    <div className="container mx-auto max-w-4xl px-4 py-12">
+      <div className="text-center mb-10">
+        <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">Your Journey Starts Here</h1>
+        <p className="mt-2 max-w-2xl mx-auto text-lg text-muted-foreground">
+          Provide your details so our AI can craft personalized career guidance just for you.
+        </p>
+      </div>
+      <AssessmentForm />
+    </div>
+  );
+}

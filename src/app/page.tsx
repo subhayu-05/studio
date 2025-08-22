@@ -1,66 +1,102 @@
+
+'use client';
+
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { GraduationCap, Lightbulb, MessagesSquare, Rocket } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CheckCircle2, Circle, FileText, LucideIcon, PenSquare } from 'lucide-react';
 import Link from 'next/link';
+import { useAssessment } from '@/context/assessment-context';
+import { IkigaiVisualization } from '@/components/careers/ikigai-visualization';
+import { useEffect, useState } from 'react';
 
-const features = [
-  {
-    icon: <GraduationCap className="w-8 h-8 text-accent" />,
-    title: 'Comprehensive Assessment',
-    description: 'Tell us about your academics, personality (MBTI), and passions to get a holistic evaluation.',
-  },
-  {
-    icon: <Rocket className="w-8 h-8 text-accent" />,
-    title: 'AI-Powered Suggestions',
-    description: 'Receive personalized career pathways, courses, and scholarship opportunities powered by AI.',
-  },
-  {
-    icon: <Lightbulb className="w-8 h-8 text-accent" />,
-    title: 'Unconventional Paths',
-    description: 'Explore unique career options beyond the traditional, tailored to your unique profile.',
-  },
-  {
-    icon: <MessagesSquare className="w-8 h-8 text-accent" />,
-    title: 'Career Chatbot',
-    description: 'Get instant answers to your career questions from our intelligent AI chatbot.',
-  },
-];
+const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, status: 'Completed' | 'Pending', href: string, icon: LucideIcon }) => (
+  <Link href={href}>
+    <Card className="h-full group hover:border-primary transition-colors duration-300 transform hover:-translate-y-1 hover:shadow-xl bg-card/60 backdrop-blur-sm">
+      <CardContent className="p-6 flex flex-col items-center text-center">
+        <div className="flex items-center justify-center mb-4">
+          <Icon className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
+        </div>
+        <h3 className="font-semibold text-lg mb-2">{title}</h3>
+        <div className="flex items-center gap-2 text-sm">
+          {status === 'Completed' ? <CheckCircle2 className="w-5 h-5 text-green-500" /> : <Circle className="w-5 h-5 text-yellow-500" />}
+          <span className={status === 'Completed' ? 'text-green-500' : 'text-yellow-500'}>{status}</span>
+        </div>
+      </CardContent>
+    </Card>
+  </Link>
+);
 
-export default function Home() {
+
+export default function DashboardPage() {
+  const { formData } = useAssessment();
+  const [greeting, setGreeting] = useState('');
+
+  useEffect(() => {
+    const hours = new Date().getHours();
+    if (hours < 12) {
+      setGreeting('Good morning, Arjun!');
+    } else if (hours < 18) {
+      setGreeting('Good afternoon, Arjun!');
+    } else {
+      setGreeting('Good evening, Arjun.');
+    }
+  }, []);
+
+  const hasCompletedAcademics = !!formData?.academicPerformance;
+  const hasCompletedPsychological = !!formData?.mbtiType;
+  const hasCompletedPhysical = !!formData?.physicalAbility;
+  const hasCompletedFinancial = !!formData?.financialCapacity;
+
+
   return (
-    <div className="container mx-auto px-4 py-12 md:py-16">
-      <section className="text-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">
-          Find Your Future with CareerCompass AI
+    <div className="container mx-auto px-4 py-8">
+      <section className="mb-12">
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">
+          {greeting}
         </h1>
-        <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground">
-          Navigate the complexities of career choices with clarity and confidence. Our AI-driven platform analyzes your unique potential to illuminate the path to your ideal career.
+        <p className="mt-2 text-lg text-muted-foreground">
+          You've taken the first step by setting up your academic profile. Let's continue building your path.
         </p>
-        <div className="mt-10">
-          <Button asChild size="lg" className="text-lg font-semibold shadow-lg transition-transform transform hover:scale-105 bg-gradient-to-r from-primary to-accent text-primary-foreground hover:shadow-2xl duration-300">
-            <Link href="/get-started">Get Started Now</Link>
-          </Button>
-        </div>
       </section>
 
-      <section className="mt-28">
-        <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature) => (
-            <Card key={feature.title} className="text-center bg-card/50 backdrop-blur-sm border-border/20 shadow-lg hover:shadow-xl transition-shadow duration-300 hover:-translate-y-2">
-              <CardHeader className="flex items-center justify-center pt-8">
-                <div className="p-4 bg-accent/10 rounded-full">
-                  {feature.icon}
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <CardTitle className="text-xl font-semibold mb-2">{feature.title}</CardTitle>
-                <p className="text-muted-foreground">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Left Column */}
+        <div className="lg:col-span-2 space-y-8">
+          <Card className="bg-card/60 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-2xl">Your Next Step</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription className="mb-4">
+                Understanding your personality is crucial for finding a fulfilling career. The MBTI assessment will help us tailor suggestions to your unique traits.
+              </CardDescription>
+              <Button asChild size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow">
+                <Link href="/assessments">Take the MBTI Test</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card/60 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-2xl">My Assessments Overview</CardTitle>
+              <CardDescription>Complete all assessments to unlock your full career pathway.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <AssessmentCard title="Academics" status={hasCompletedAcademics ? "Completed" : "Pending"} href="/assessments" icon={FileText} />
+                <AssessmentCard title="Psychological (MBTI)" status={hasCompletedPsychological ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
+                <AssessmentCard title="Physical & Lifestyle" status={hasCompletedPhysical ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
+                <AssessmentCard title="Financial" status={hasCompletedFinancial ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
+              </div>
+            </CardContent>
+          </Card>
         </div>
-      </section>
+
+        {/* Right Column (Ikigai) */}
+        <div className="lg:col-span-1">
+          <IkigaiVisualization />
+        </div>
+      </div>
     </div>
   );
 }
