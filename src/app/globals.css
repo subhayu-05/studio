@@ -4,58 +4,77 @@
 
 @layer base {
   :root {
-    --background: 240 10% 99%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 0 72% 51%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
-    --accent: 240 5% 96%;
-    --accent-foreground: 240 6% 10%;
+    --background: 48 33% 94%; /* beige */
+    --foreground: 210 40% 10%;
+    
+    --card: 48 33% 96%;
+    --card-foreground: 210 40% 10%;
+    
+    --popover: 48 33% 96%;
+    --popover-foreground: 210 40% 10%;
+    
+    --primary: 210 70% 55%; /* Calming Blue */
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 150 50% 95%; /* Light Green */
+    --secondary-foreground: 150 40% 15%;
+    
+    --muted: 210 20% 90%; /* Light Taupe */
+    --muted-foreground: 210 15% 45%;
+    
+    --accent: 150 60% 60%; /* Growth Green */
+    --accent-foreground: 150 40% 10%;
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 0 72% 51%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    
+    --border: 210 20% 85%;
+    --input: 210 20% 88%;
+    --ring: 210 70% 55%;
+    
+    --radius: 0.75rem;
+
+    --chart-1: 210 70% 55%;
+    --chart-2: 150 60% 45%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 27 87% 67%;
+    --chart-5: 197 37% 24%;
   }
 
   .dark {
-    --background: 240 6% 10%;
-    --foreground: 0 0% 98%;
-    --card: 240 6% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 6% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 72% 51%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 5% 16%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 5% 16%;
-    --muted-foreground: 240 4% 65%;
-    --accent: 240 5% 16%;
-    --accent-foreground: 0 0% 98%;
+    --background: 220 25% 10%; /* Deep Blue */
+    --foreground: 210 40% 98%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 80% 65%; /* Brighter Calming Blue */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 260 30% 20%; /* Muted Purple */
+    --secondary-foreground: 260 20% 90%;
+    
+    --muted: 220 25% 18%;
+    --muted-foreground: 210 15% 65%;
+    
+    --accent: 150 70% 55%; /* Brighter Growth Green */
+    --accent-foreground: 150 30% 10%;
+    
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5% 26%;
-    --input: 240 5% 26%;
-    --ring: 0 72% 51%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+
+    --border: 220 25% 20%;
+    --input: 220 25% 22%;
+    --ring: 210 80% 65%;
+
+    --chart-1: 210 80% 65%;
+    --chart-2: 150 70% 55%;
+    --chart-3: 43 80% 70%;
+    --chart-4: 27 90% 72%;
+    --chart-5: 197 40% 30%;
   }
 }
 
@@ -66,4 +85,42 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+html {
+  --grain-opacity: 0.05;
+  --grain-size: 200px;
+}
+
+html.dark {
+  --grain-opacity: 0.03;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom right, hsl(var(--secondary)), transparent, hsl(var(--primary) / 0.2)),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 700 700' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-size: cover, var(--grain-size);
+  opacity: var(--grain-opacity);
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
 }

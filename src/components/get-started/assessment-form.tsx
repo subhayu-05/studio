@@ -83,7 +83,7 @@ export function AssessmentForm() {
   }
 
   return (
-    <Card className="shadow-lg bg-card/80 backdrop-blur-sm border-border/20">
+    <Card className="shadow-lg bg-card/50 backdrop-blur-lg border-border/20">
       <CardContent className="p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -230,7 +230,7 @@ export function AssessmentForm() {
             </div>
 
             <div className="flex justify-end pt-8">
-              <Button type="submit" size="lg" disabled={isLoading} className="font-semibold text-lg">
+              <Button type="submit" size="lg" disabled={isLoading} className="font-semibold text-lg bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />

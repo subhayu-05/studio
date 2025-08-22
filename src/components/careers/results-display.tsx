@@ -11,9 +11,9 @@ import { ResultsSkeleton } from "./results-skeleton";
 
 function SectionCard({ icon, title, children }: { icon: React.ReactNode, title: string, children: React.ReactNode }) {
     return (
-        <Card className="shadow-lg bg-card border">
+        <Card className="shadow-lg bg-card/50 backdrop-blur-lg border-border/20">
             <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-                <div className="p-3 bg-primary/10 rounded-full text-primary">{icon}</div>
+                <div className="p-3 bg-accent/10 rounded-full text-accent">{icon}</div>
                 <CardTitle>{title}</CardTitle>
             </CardHeader>
             <CardContent>
@@ -37,7 +37,7 @@ export function ResultsDisplay() {
                 <p className="mt-4 text-lg text-muted-foreground">
                     Complete the assessment to unlock your personalized AI-driven career insights.
                 </p>
-                <Button asChild size="lg" className="mt-8">
+                <Button asChild size="lg" className="mt-8 bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
                     <Link href="/get-started">Get Started</Link>
                 </Button>
             </div>
@@ -47,7 +47,7 @@ export function ResultsDisplay() {
     return (
         <div className="container mx-auto max-w-7xl px-4 py-12">
             <div className="mb-12">
-                <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Your Personalized Career Report</h1>
+                <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">Your Personalized Career Report</h1>
                 <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
                     Powered by AI, here are career insights tailored to your unique profile and aspirations.
                 </p>
@@ -75,7 +75,7 @@ export function ResultsDisplay() {
                         <p className="text-muted-foreground mb-4">Thinking outside the box, here are some unique paths that might suit you:</p>
                         <ul className="space-y-4">
                             {alternativeCareers?.alternativeCareers.map((career, index) => (
-                                <li key={index} className="p-4 bg-background rounded-lg border">
+                                <li key={index} className="p-4 bg-background/70 rounded-lg border">
                                     <h4 className="font-semibold text-lg">{career.careerName}</h4>
                                     <p className="text-muted-foreground">{career.careerDescription}</p>
                                 </li>

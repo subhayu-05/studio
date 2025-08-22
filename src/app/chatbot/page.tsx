@@ -2,9 +2,9 @@ import { ChatInterface } from "@/components/chatbot/chat-interface";
 
 export default function ChatbotPage() {
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-12 h-[calc(100vh-4rem)] flex flex-col">
+        <div className="container mx-auto max-w-3xl px-4 py-12 h-full flex flex-col">
             <div className="text-center mb-8">
-                <h1 className="text-4xl font-extrabold tracking-tight">AI Career Counselor</h1>
+                <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">AI Career Counselor</h1>
                 <p className="mt-2 max-w-2xl mx-auto text-lg text-muted-foreground">
                     Ask me anything about careers, courses, or interview preparation!
                 </p>

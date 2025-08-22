@@ -53,18 +53,18 @@ export function ChatInterface() {
     };
 
     return (
-        <Card className="flex-grow flex flex-col shadow-lg bg-card/80 backdrop-blur-sm border-border/20">
+        <Card className="flex-grow flex flex-col shadow-lg bg-card/50 backdrop-blur-lg border-border/20">
             <CardContent className="flex-grow p-4">
                 <ScrollArea className="h-full" ref={scrollAreaRef}>
                     <div className="space-y-6 pr-4">
                         {messages.map((message, index) => (
                             <div key={index} className={cn("flex items-start gap-3", message.role === 'user' ? "justify-end" : "justify-start")}>
                                 {message.role !== 'user' && (
-                                    <Avatar className="w-8 h-8">
+                                    <Avatar className="w-8 h-8 bg-accent/20 text-accent">
                                         <AvatarFallback><Bot className="w-5 h-5"/></AvatarFallback>
                                     </Avatar>
                                 )}
-                                <div className={cn("p-3 rounded-2xl max-w-sm md:max-w-md", message.role === 'user' ? "bg-primary text-primary-foreground rounded-br-none" : "bg-muted rounded-bl-none")}>
+                                <div className={cn("p-3 rounded-2xl max-w-sm md:max-w-md shadow-md", message.role === 'user' ? "bg-gradient-to-br from-primary to-accent text-primary-foreground rounded-br-none" : "bg-muted rounded-bl-none")}>
                                    {message.role === 'loading' ? <Loader2 className="w-5 h-5 animate-spin" /> : <p className="text-sm whitespace-pre-wrap">{message.content}</p>}
                                 </div>
                                 {message.role === 'user' && (
@@ -86,7 +86,7 @@ export function ChatInterface() {
                         disabled={isLoading}
                         className="flex-grow"
                     />
-                    <Button type="submit" disabled={isLoading || !input.trim()} size="icon">
+                    <Button type="submit" disabled={isLoading || !input.trim()} size="icon" className="bg-gradient-to-r from-primary to-accent text-primary-foreground">
                         <Send className="w-5 h-5" />
                         <span className="sr-only">Send</span>
                     </Button>
