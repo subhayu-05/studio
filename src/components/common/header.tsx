@@ -3,11 +3,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass, Menu, X, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare } from 'lucide-react';
+import { Compass, Menu, X, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -17,8 +18,59 @@ const navItems = [
   { href: '/chatbot', label: 'Chat with Mentor', icon: MessageSquare },
 ];
 
-function NavLinks({ isMobile = false, onLinkClick }: { isMobile?: boolean, onLinkClick?: () => void }) {
+function NavLinks({ isMobile = false, onLinkClick, isCollapsed }: { isMobile?: boolean, onLinkClick?: () => void, isCollapsed?: boolean }) {
   const pathname = usePathname();
+
+  const navContent = navItems.map((item) => (
+    <Button
+      key={item.href}
+      asChild
+      variant={pathname === item.href ? "secondary" : "ghost"}
+      className={cn("justify-start text-base", isCollapsed && "px-2")}
+      onClick={onLinkClick}
+    >
+      <Link
+        href={item.href}
+        className="flex items-center gap-3"
+      >
+        <item.icon className="w-5 h-5" />
+        <span className={cn(isCollapsed && !isMobile && "hidden")}>{item.label}</span>
+      </Link>
+    </Button>
+  ));
+
+  if (isCollapsed && !isMobile) {
+    return (
+      <TooltipProvider>
+        <nav className={cn("flex flex-col gap-2", isMobile ? "items-start" : "items-stretch")}>
+        {navItems.map((item) => (
+          <Tooltip key={item.href} delayDuration={0}>
+            <TooltipTrigger asChild>
+              <Button
+                asChild
+                variant={pathname === item.href ? "secondary" : "ghost"}
+                className="justify-start text-base px-2"
+                onClick={onLinkClick}
+              >
+                <Link
+                  href={item.href}
+                  className="flex items-center gap-3"
+                >
+                  <item.icon className="w-5 h-5" />
+                   <span className="sr-only">{item.label}</span>
+                </Link>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right" className="flex items-center gap-4">
+              {item.label}
+            </TooltipContent>
+          </Tooltip>
+        ))}
+        </nav>
+      </TooltipProvider>
+    )
+  }
+
   return (
     <nav className={cn("flex flex-col gap-2", isMobile ? "items-start" : "items-stretch")}>
       {navItems.map((item) => (
@@ -41,6 +93,7 @@ function NavLinks({ isMobile = false, onLinkClick }: { isMobile?: boolean, onLin
     </nav>
   );
 }
+
 
 function ThemeToggle() {
     const [theme, setTheme] = useState('light');
@@ -74,21 +127,41 @@ function ThemeToggle() {
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col w-72 border-r bg-card/50 backdrop-blur-sm p-4 gap-6 h-screen sticky top-0">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-xl mb-4 text-foreground">
-          <Compass className="h-7 w-7 text-primary" />
-          <span>CareerCompass AI</span>
-        </Link>
-        <NavLinks />
-        <div className="mt-auto flex items-center justify-between">
-           <Button asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <Link href="/get-started">Get Started</Link>
-          </Button>
-          <ThemeToggle />
+      <aside className={cn("hidden md:flex flex-col border-r bg-card/50 backdrop-blur-sm p-4 gap-6 h-screen sticky top-0 transition-all duration-300", isCollapsed ? "w-20" : "w-72")}>
+        <div className="relative flex items-center gap-2.5 font-bold text-xl text-foreground">
+            <Link href="/" className={cn("flex items-center gap-2.5", isCollapsed && "w-full justify-center")}>
+                <Compass className="h-7 w-7 text-primary" />
+                <span className={cn("transition-opacity", isCollapsed ? "opacity-0 w-0" : "opacity-100")}>CareerCompass</span>
+            </Link>
+            {!isCollapsed && (
+                <Button variant="ghost" size="icon" className="absolute -right-12 top-1/2 -translate-y-1/2" onClick={() => setIsCollapsed(true)}>
+                    <ChevronLeft />
+                </Button>
+            )}
+            {isCollapsed && (
+                 <Button variant="ghost" size="icon" className="absolute -right-12 top-1/2 -translate-y-1/2" onClick={() => setIsCollapsed(false)}>
+                    <ChevronRight />
+                </Button>
+            )}
+        </div>
+        <NavLinks isCollapsed={isCollapsed} />
+        <div className="mt-auto">
+          <div className={cn("flex items-center", isCollapsed ? "justify-center flex-col gap-2" : "justify-between")}>
+             <Button asChild className={cn("bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300", isCollapsed && "w-full")}>
+              <Link href="/get-started">
+                <span className={cn(isCollapsed && "hidden")}>Get Started</span>
+                 <span className={cn(!isCollapsed && "hidden")}>
+                    <ChevronRight className="h-5 w-5" />
+                 </span>
+              </Link>
+            </Button>
+            <ThemeToggle />
+          </div>
         </div>
       </aside>
 

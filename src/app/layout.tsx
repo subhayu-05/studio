@@ -22,12 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("font-sans antialiased min-h-screen flex flex-col", inter.variable)}>
+      <body className={cn("font-sans antialiased", inter.variable)}>
         <AppProviders>
-          <div className="flex w-full flex-grow">
+          <div className="flex min-h-screen">
             <Header />
             <div className="flex flex-col flex-grow">
-              <main className="flex-grow p-4 md:p-8 overflow-auto h-screen">
+              <main className="flex-grow p-4 md:p-8 overflow-y-auto">
                 {children}
               </main>
               <Footer />
