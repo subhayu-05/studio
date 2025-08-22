@@ -9,27 +9,47 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { Compass, LogIn } from 'lucide-react';
+import { Compass, LogIn, UserPlus } from 'lucide-react';
 
 export function LoginPage() {
+  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const { login, loginWithGoogle } = useAuth();
+  const { login, register, loginWithGoogle } = useAuth();
   const router = useRouter();
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!email || !password) {
-      setError('Please enter both email and password.');
-      return;
-    }
-    try {
-      await login(email, password);
-      router.push('/dashboard');
-    } catch (err) {
-      setError('Invalid email or password. Please try again.');
+
+    if (isRegisterMode) {
+      if (!name || !email || !password) {
+        setError('Please fill in all fields.');
+        return;
+      }
+      try {
+        await register(email, password, name);
+        router.push('/dashboard');
+      } catch (err) {
+        if (err instanceof Error) {
+            setError(err.message);
+        } else {
+            setError('An unknown registration error occurred.');
+        }
+      }
+    } else {
+      if (!email || !password) {
+        setError('Please enter both email and password.');
+        return;
+      }
+      try {
+        await login(email, password);
+        router.push('/dashboard');
+      } catch (err) {
+        setError('Invalid email or password. Please try again.');
+      }
     }
   };
 
@@ -41,10 +61,10 @@ export function LoginPage() {
       setError('Failed to log in with Google. Please try again.');
     }
   };
-  
+
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      handleLogin(e as unknown as React.FormEvent);
+      handleSubmit(e as unknown as React.FormEvent);
     }
   };
 
@@ -53,14 +73,27 @@ export function LoginPage() {
       <Card className="w-full max-w-md bg-card/80 backdrop-blur-lg shadow-2xl">
         <CardHeader className="text-center">
           <div className="flex justify-center items-center gap-2 mb-4 mx-auto">
-             <Compass className="h-8 w-8 text-primary" />
-             <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent/80">CareerCompass AI</h1>
+            <Compass className="h-8 w-8 text-primary" />
+            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent/80">CareerCompass AI</h1>
           </div>
-          <CardTitle className="text-2xl font-semibold">Welcome Back</CardTitle>
-          <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
+          <CardTitle className="text-2xl font-semibold">{isRegisterMode ? 'Create an Account' : 'Welcome Back'}</CardTitle>
+          <CardDescription>{isRegisterMode ? 'Start your journey with us today.' : 'Enter your credentials to access your dashboard.'}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {isRegisterMode && (
+              <div className="space-y-2">
+                <Label htmlFor="name">Full Name</Label>
+                <Input
+                  id="name"
+                  type="text"
+                  placeholder="Arjun Kumar"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+            )}
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -88,10 +121,10 @@ export function LoginPage() {
             <Button
               type="submit"
               className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
-              aria-label="Login to your Pathfinder account"
+              aria-label={isRegisterMode ? "Create your Pathfinder account" : "Login to your Pathfinder account"}
             >
-              <LogIn className="mr-2 h-5 w-5" />
-              Login
+              {isRegisterMode ? <UserPlus className="mr-2 h-5 w-5" /> : <LogIn className="mr-2 h-5 w-5" />}
+              {isRegisterMode ? 'Register' : 'Login'}
             </Button>
           </form>
           <div className="my-4 flex items-center">
@@ -110,6 +143,12 @@ export function LoginPage() {
             </svg>
             Continue with Google
           </Button>
+
+           <div className="mt-6 text-center">
+                <Button variant="link" onClick={() => setIsRegisterMode(!isRegisterMode)} className="text-sm">
+                    {isRegisterMode ? 'Already have an account? Login' : "Don't have an account? Register"}
+                </Button>
+            </div>
         </CardContent>
       </Card>
     </div>
