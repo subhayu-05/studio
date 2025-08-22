@@ -8,8 +8,8 @@ import Link from 'next/link';
 import { useAssessment } from '@/context/assessment-context';
 import { IkigaiVisualization } from '@/components/careers/ikigai-visualization';
 import { useEffect, useState } from 'react';
-import { useAuth } from '@/context/auth-context';
-import { AuthLayout } from '@/components/common/auth-layout';
+import { Header } from '@/components/common/header';
+import { Footer } from '@/components/common/footer';
 
 const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, status: 'Completed' | 'Pending', href: string, icon: LucideIcon }) => (
   <Link href={href}>
@@ -30,12 +30,11 @@ const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, st
 
 function DashboardContent() {
   const { formData } = useAssessment();
-  const { user } = useAuth();
   const [greeting, setGreeting] = useState('');
 
   useEffect(() => {
     const hours = new Date().getHours();
-    const displayName = user?.displayName?.split(' ')[0] || 'User';
+    const displayName = 'User';
 
     if (hours < 12) {
       setGreeting(`Good morning, ${displayName}!`);
@@ -44,7 +43,7 @@ function DashboardContent() {
     } else {
       setGreeting(`Good evening, ${displayName}.`);
     }
-  }, [user]);
+  }, []);
 
   const hasCompletedAcademics = !!formData?.academicPerformance;
   const hasCompletedPsychological = !!formData?.mbtiType;
@@ -107,8 +106,14 @@ function DashboardContent() {
 
 export default function DashboardPage() {
     return (
-        <AuthLayout>
-            <DashboardContent />
-        </AuthLayout>
+        <div className="flex min-h-screen">
+            <Header />
+            <div className="flex flex-col flex-grow">
+                <main className="flex-grow p-4 md:p-8 overflow-y-auto">
+                    <DashboardContent />
+                </main>
+                <Footer />
+            </div>
+        </div>
     )
 }

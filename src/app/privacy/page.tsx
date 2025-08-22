@@ -1,5 +1,6 @@
 
-import { AuthLayout } from "@/components/common/auth-layout";
+import { Header } from "@/components/common/header";
+import { Footer } from "@/components/common/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function PrivacyPolicyContent() {
@@ -61,8 +62,14 @@ function PrivacyPolicyContent() {
 
 export default function PrivacyPolicyPage() {
     return (
-        <AuthLayout>
-            <PrivacyPolicyContent />
-        </AuthLayout>
+       <div className="flex min-h-screen">
+            <Header />
+            <div className="flex flex-col flex-grow">
+                <main className="flex-grow p-4 md:p-8 overflow-y-auto">
+                    <PrivacyPolicyContent />
+                </main>
+                <Footer />
+            </div>
+        </div>
     )
 }

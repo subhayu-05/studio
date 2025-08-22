@@ -22,7 +22,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn("font-sans antialiased", inter.variable)}>
         <AppProviders>
-          {children}
+            {children}
           <Toaster />
         </AppProviders>
       </body>

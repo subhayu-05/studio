@@ -1,5 +1,6 @@
 
-import { AuthLayout } from "@/components/common/auth-layout";
+import { Header } from "@/components/common/header";
+import { Footer } from "@/components/common/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Target, Users, Lightbulb } from "lucide-react";
 
@@ -64,8 +65,14 @@ function AboutContent() {
 
 export default function AboutPage() {
     return (
-        <AuthLayout>
-            <AboutContent />
-        </AuthLayout>
+        <div className="flex min-h-screen">
+            <Header />
+            <div className="flex flex-col flex-grow">
+                <main className="flex-grow p-4 md:p-8 overflow-y-auto">
+                    <AboutContent />
+                </main>
+                <Footer />
+            </div>
+        </div>
     )
 }

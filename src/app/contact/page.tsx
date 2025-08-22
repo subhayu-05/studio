@@ -1,5 +1,6 @@
 
-import { AuthLayout } from "@/components/common/auth-layout";
+import { Header } from "@/components/common/header";
+import { Footer } from "@/components/common/footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
 
@@ -68,8 +69,14 @@ function ContactContent() {
 
 export default function ContactPage() {
     return (
-        <AuthLayout>
-            <ContactContent />
-        </AuthLayout>
+        <div className="flex min-h-screen">
+            <Header />
+            <div className="flex flex-col flex-grow">
+                <main className="flex-grow p-4 md:p-8 overflow-y-auto">
+                    <ContactContent />
+                </main>
+                <Footer />
+            </div>
+        </div>
     )
 }
