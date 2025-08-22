@@ -43,14 +43,21 @@ const GenerateCareerSuggestionsOutputSchema = z.object({
     isUnconventional: z.boolean().describe('Whether the career is unconventional.'),
     fitReason: z.string().describe('Why this career fits the student\'s profile.'),
     skillsNeeded: z.array(z.string()).describe('A list of skills needed for this career.'),
-    salaryPotential: z.string().describe('The approximate, general salary range for this career.'),
+    salaryPotential: z.string().describe('The approximate, general salary range for this career in Indian Rupees (INR).'),
     demandOutlook: z.enum(['High', 'Medium', 'Low']).describe('The current demand outlook for this career.'),
+    countriesWithHighDemand: z.array(z.string()).describe('A list of countries where demand for this career is high.'),
   })).describe('A list of 3 mainstream and 2 unconventional career pathways.'),
   careerRoadmap: z.string().describe('A step-by-step 5-year career roadmap with suggested courses, certifications, and internships.'),
-  scholarshipSuggestions: z.array(z.string()).describe('A list of possible scholarship categories or specific suggestions if finances are limited.'),
+  scholarshipSuggestions: z.array(z.object({
+    name: z.string().describe('Name of the scholarship or category.'),
+    details: z.string().describe('Brief details or a URL for the scholarship.'),
+  })).describe('A list of possible scholarship categories or specific suggestions with details.'),
   ikigaiAlignment: z.string().describe('An explanation of how the suggested careers align with the student\'s IKIGAI.'),
   motivationalClosingNote: z.string().describe('An inspiring and supportive closing message for the student.'),
-  relevantCourses: z.array(z.string()).describe('A list of relevant courses.'),
+  relevantCourses: z.array(z.object({
+    name: z.string().describe('The name of the course.'),
+    url: z.string().url().describe('A URL to a free resource for the course on platforms like YouTube or Coursera.'),
+  })).describe('A list of relevant courses with hyperlinks to free resources.'),
   demandForecasts: z.array(z.string()).describe('A list of demand forecasts.'),
   scholarshipOpportunities: z.array(z.string()).describe('A list of scholarship opportunities.'),
 });
@@ -69,7 +76,7 @@ const prompt = ai.definePrompt({
   name: 'generateCareerSuggestionsPrompt',
   input: {schema: GenerateCareerSuggestionsInputSchema},
   output: {schema: GenerateCareerSuggestionsOutputSchema},
-  prompt: `You are an empathetic and professional AI career consultant named Pathfinder.
+  prompt: `You are an empathetic and professional AI career consultant named Pathfinder, specializing in the Indian context.
 Based on the student's profile below, generate a personalized career guidance report.
 
 **Student Profile:**
@@ -86,12 +93,19 @@ Based on the student's profile below, generate a personalized career guidance re
 **Report Generation Instructions:**
 
 1.  **Summary Profile:** Briefly explain the student’s strengths, preferences, and constraints based on their profile.
-2.  **Top Career Pathways:** Suggest **exactly 3 mainstream and 2 unconventional/odd careers**. For each, provide the career title, why it fits, necessary skills, salary potential, and current demand.
+2.  **Top Career Pathways:** Suggest **exactly 3 mainstream and 2 unconventional/odd careers**. For each, provide:
+    - The career title.
+    - Why it fits the student’s profile.
+    - Necessary skills.
+    - **Salary potential in Indian Rupees (INR)** (e.g., "₹6,00,000 - ₹12,00,000 per annum").
+    - Current demand outlook (High/Medium/Low).
+    - **Countries with high demand** for this career.
 3.  **Step-by-Step Career Roadmap (5 years):** Outline a clear, year-by-year plan with actionable steps like courses, certifications, and internships.
-4.  **Scholarship & Financial Aid Suggestions:** If financial capacity is 'Low', list relevant scholarship categories (e.g., merit-based, need-based, skill-based). Otherwise, keep this section brief.
-5.  **IKIGAI Alignment:** Explain how the suggested careers create a harmonious balance between what the student loves, is good at, what the world needs, and what they can be paid for.
-6.  **Motivational Closing Note:** End with an inspiring and supportive message to empower the student on their journey.
-7.  **Other Fields:** Also populate 'relevantCourses', 'demandForecasts', 'scholarshipOpportunities' based on the generated content for backward compatibility.
+4.  **Relevant Courses with Links:** Provide a list of relevant courses. For each course, provide a name and a URL to a **free, high-quality resource** (e.g., a full course playlist on YouTube, a Coursera course with a free audit option). Prioritize free options, especially if financial capacity is 'Low'.
+5.  **Scholarship & Financial Aid Suggestions:** Conduct thorough research to provide a list of relevant scholarship categories or specific scholarships. For each, include the name and brief, helpful details or a direct URL. Focus on Indian and international scholarships applicable to the user.
+6.  **IKIGAI Alignment:** Explain how the suggested careers create a harmonious balance between what the student loves, is good at, what the world needs, and what they can be paid for.
+7.  **Motivational Closing Note:** End with an inspiring and supportive message to empower the student on their journey.
+8.  **Backward Compatibility Fields:** Also populate 'demandForecasts' and 'scholarshipOpportunities' (with just names) based on the generated content.
 
 Format the output strictly as a JSON object matching the GenerateCareerSuggestionsOutputSchema.
 `,

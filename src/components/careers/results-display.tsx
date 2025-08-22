@@ -5,7 +5,7 @@ import { useAssessment } from "@/context/assessment-context";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { Award, BookOpen, Briefcase, CalendarDays, DollarSign, Lightbulb, Sparkles, Star, TrendingUp, User } from "lucide-react";
+import { Award, BookOpen, Briefcase, CalendarDays, DollarSign, Globe, Lightbulb, LinkIcon, Sparkles, Star, TrendingUp, User } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { IkigaiVisualization } from "./ikigai-visualization";
 import { ResultsSkeleton } from "./results-skeleton";
@@ -22,6 +22,27 @@ function SectionCard({ icon, title, children, className }: { icon: React.ReactNo
                 {children}
             </CardContent>
         </Card>
+    );
+}
+
+function CareerPathwayAccordion({ pathways }: { pathways: any[] }) {
+    return (
+        <Accordion type="single" collapsible className="w-full">
+            {pathways.map((path, index) => (
+                <AccordionItem value={`item-${index}`} key={index}>
+                    <AccordionTrigger className="text-lg font-semibold">{path.careerTitle}</AccordionTrigger>
+                    <AccordionContent className="space-y-4 text-base text-muted-foreground">
+                        <p>{path.fitReason}</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div className="flex items-center gap-2"><Star className="w-4 h-4 text-yellow-500 flex-shrink-0" /> <div><span className="font-semibold text-foreground">Skills:</span> {path.skillsNeeded.join(', ')}</div></div>
+                            <div className="flex items-center gap-2"><DollarSign className="w-4 h-4 text-green-500 flex-shrink-0" /> <div><span className="font-semibold text-foreground">Salary (INR):</span> {path.salaryPotential}</div></div>
+                            <div className="flex items-center gap-2"><TrendingUp className="w-4 h-4 text-blue-500 flex-shrink-0" /> <div><span className="font-semibold text-foreground">Demand:</span> <Badge variant={path.demandOutlook === 'High' ? 'default' : path.demandOutlook === 'Medium' ? 'secondary' : 'destructive'} className="capitalize">{path.demandOutlook}</Badge></div></div>
+                            <div className="flex items-center gap-2"><Globe className="w-4 h-4 text-purple-500 flex-shrink-0" /> <div><span className="font-semibold text-foreground">High Demand In:</span> {path.countriesWithHighDemand.join(', ')}</div></div>
+                        </div>
+                    </AccordionContent>
+                </AccordionItem>
+            ))}
+        </Accordion>
     );
 }
 
@@ -65,40 +86,12 @@ export function ResultsDisplay() {
                     </SectionCard>
 
                     <SectionCard icon={<Briefcase className="w-8 h-8"/>} title="Recommended Career Pathways">
-                         <Accordion type="single" collapsible className="w-full">
-                            {mainstreamCareers.map((path, index) => (
-                                <AccordionItem value={`item-${index}`} key={index}>
-                                    <AccordionTrigger className="text-lg font-semibold">{path.careerTitle}</AccordionTrigger>
-                                    <AccordionContent className="space-y-4 text-base text-muted-foreground">
-                                        <p>{path.fitReason}</p>
-                                        <div className="flex flex-wrap gap-4 text-sm">
-                                            <div className="flex items-center gap-2"><Star className="w-4 h-4 text-yellow-500" /> <div><span className="font-semibold">Skills:</span> {path.skillsNeeded.join(', ')}</div></div>
-                                            <div className="flex items-center gap-2"><DollarSign className="w-4 h-4 text-green-500" /> <div><span className="font-semibold">Salary:</span> {path.salaryPotential}</div></div>
-                                            <div className="flex items-center gap-2"><TrendingUp className="w-4 h-4 text-blue-500" /> <div><span className="font-semibold">Demand:</span> <Badge variant={path.demandOutlook === 'High' ? 'default' : path.demandOutlook === 'Medium' ? 'secondary' : 'destructive'} className="capitalize">{path.demandOutlook}</Badge></div></div>
-                                        </div>
-                                    </AccordionContent>
-                                </AccordionItem>
-                            ))}
-                        </Accordion>
+                        <CareerPathwayAccordion pathways={mainstreamCareers} />
                     </SectionCard>
 
                      <SectionCard icon={<Lightbulb className="w-8 h-8"/>} title="Unconventional Career Options">
                         <p className="text-muted-foreground mb-4">Thinking outside the box, here are some unique paths that might suit you:</p>
-                        <Accordion type="single" collapsible className="w-full">
-                            {unconventionalCareers.map((path, index) => (
-                                <AccordionItem value={`item-unconventional-${index}`} key={index}>
-                                    <AccordionTrigger className="text-lg font-semibold">{path.careerTitle}</AccordionTrigger>
-                                     <AccordionContent className="space-y-4 text-base text-muted-foreground">
-                                        <p>{path.fitReason}</p>
-                                        <div className="flex flex-wrap gap-4 text-sm">
-                                            <div className="flex items-center gap-2"><Star className="w-4 h-4 text-yellow-500" /> <div><span className="font-semibold">Skills:</span> {path.skillsNeeded.join(', ')}</div></div>
-                                            <div className="flex items-center gap-2"><DollarSign className="w-4 h-4 text-green-500" /> <div><span className="font-semibold">Salary:</span> {path.salaryPotential}</div></div>
-                                            <div className="flex items-center gap-2"><TrendingUp className="w-4 h-4 text-blue-500" /> <div><span className="font-semibold">Demand:</span> <Badge variant={path.demandOutlook === 'High' ? 'default' : path.demandOutlook === 'Medium' ? 'secondary' : 'destructive'} className="capitalize">{path.demandOutlook}</Badge></div></div>
-                                        </div>
-                                    </AccordionContent>
-                                </AccordionItem>
-                            ))}
-                        </Accordion>
+                        <CareerPathwayAccordion pathways={unconventionalCareers} />
                     </SectionCard>
                     
                      <SectionCard icon={<CalendarDays className="w-8 h-8"/>} title="5-Year Career Roadmap">
@@ -123,14 +116,26 @@ export function ResultsDisplay() {
                    <IkigaiVisualization />
 
                     <SectionCard icon={<BookOpen className="w-8 h-8"/>} title="Relevant Courses">
-                        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                            {careerSuggestions.relevantCourses.map((course, index) => <li key={index}>{course}</li>)}
+                        <ul className="space-y-3 text-muted-foreground">
+                            {careerSuggestions.relevantCourses.map((course, index) => (
+                                <li key={index} className="flex items-start gap-3">
+                                    <LinkIcon className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
+                                    <a href={course.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline transition-colors">
+                                        {course.name}
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </SectionCard>
 
                     <SectionCard icon={<Award className="w-8 h-8"/>} title="Scholarship & Aid">
-                        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                            {careerSuggestions.scholarshipSuggestions.map((scholarship, index) => <li key={index}>{scholarship}</li>)}
+                        <ul className="space-y-3 text-muted-foreground">
+                            {careerSuggestions.scholarshipSuggestions.map((scholarship, index) => (
+                                <li key={index} className="flex flex-col">
+                                    <span className="font-semibold text-foreground">{scholarship.name}</span>
+                                    <p className="text-sm">{scholarship.details}</p>
+                                </li>
+                            ))}
                         </ul>
                     </SectionCard>
                 </div>
