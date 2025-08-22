@@ -1,5 +1,6 @@
-import { LoginPage } from '@/components/auth/login-page';
+
+import { LandingPage } from "@/components/auth/landing-page";
 
 export default function Home() {
-  return <LoginPage />;
+  return <LandingPage />;
 }
