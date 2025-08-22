@@ -4,6 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Compass, Sparkles, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export function LandingPage() {
   return (
@@ -23,17 +24,17 @@ export function LandingPage() {
         </nav>
       </header>
       
-      <main className="flex-grow flex items-center">
-        <div className="container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto">
+      <main className="flex-grow container mx-auto px-6 flex items-center">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="text-center md:text-left">
             <div className="inline-block bg-accent/10 text-accent font-semibold px-4 py-1 rounded-full text-sm mb-4">
               <Sparkles className="inline-block w-4 h-4 mr-2" />
               Powered by Generative AI
             </div>
-            <h2 className="text-5xl md:text-7xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70 leading-tight">
+            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70 leading-tight">
               Discover the Career That's Truly You.
             </h2>
-            <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground">
+            <p className="mt-6 max-w-xl mx-auto md:mx-0 text-lg md:text-xl text-muted-foreground">
               Stop guessing. Start knowing. CareerCompass AI uses a holistic approach, blending personality, skills, and passions to illuminate your ideal career path.
             </p>
             <div className="mt-10">
@@ -44,6 +45,16 @@ export function LandingPage() {
                 </Link>
               </Button>
             </div>
+          </div>
+           <div className="relative h-64 md:h-auto">
+            <Image
+                src="https://placehold.co/600x400.png"
+                alt="AI Career Counseling"
+                width={600}
+                height={400}
+                className="rounded-xl shadow-2xl"
+                data-ai-hint="career future"
+              />
           </div>
         </div>
       </main>
