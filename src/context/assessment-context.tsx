@@ -1,13 +1,22 @@
+
 'use client';
 
 import { createContext, useContext, useState, type ReactNode, type Dispatch, type SetStateAction } from 'react';
-import type { GenerateCareerSuggestionsInput, GenerateCareerSuggestionsOutput, SuggestAlternativeCareersOutput } from '@/lib/types';
+import type { GenerateCareerSuggestionsInput, GenerateCareerSuggestionsOutput } from '@/lib/types';
+
+// We keep the old type for compatibility, but it's not used in the new UI.
+// The main `GenerateCareerSuggestionsOutput` now contains all necessary fields.
+import type { SuggestAlternativeCareersOutput } from '@/lib/types';
+
 
 interface AssessmentContextType {
   formData: GenerateCareerSuggestionsInput | null;
   setFormData: Dispatch<SetStateAction<GenerateCareerSuggestionsInput | null>>;
   careerSuggestions: GenerateCareerSuggestionsOutput | null;
   setCareerSuggestions: Dispatch<SetStateAction<GenerateCareerSuggestionsOutput | null>>;
+  // The 'alternativeCareers' is now part of the main `careerSuggestions` object.
+  // This state is kept for now to avoid breaking other parts of the app if they rely on it,
+  // but it is no longer being set separately.
   alternativeCareers: SuggestAlternativeCareersOutput | null;
   setAlternativeCareers: Dispatch<SetStateAction<SuggestAlternativeCareersOutput | null>>;
   isLoading: boolean;

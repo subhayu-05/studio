@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -25,10 +26,10 @@ const GenerateCareerSuggestionsInputSchema = z.object({
   financialCapacity: z
     .string()
     .describe('The financial capacity of the user.'),
-  interests: z.string().describe('The interests of the user.'),
-  values: z.string().describe('The values of the user.'),
-  passions: z.string().describe('The passions of the user.'),
-  skills: z.string().describe('The skills of the user.'),
+  interests: z.string().describe("The user's interests (what they love)."),
+  values: z.string().describe("The user's core values."),
+  passions: z.string().describe("The user's passions."),
+  skills: z.string().describe("The user's skills (what they are good at)."),
 });
 
 export type GenerateCareerSuggestionsInput = z.infer<
@@ -36,15 +37,22 @@ export type GenerateCareerSuggestionsInput = z.infer<
 >;
 
 const GenerateCareerSuggestionsOutputSchema = z.object({
-  careerPathways: z.array(z.string()).describe('A list of career pathways.'),
+  summaryProfile: z.string().describe("A brief summary of the student's strengths, preferences, and constraints."),
+  topCareerPathways: z.array(z.object({
+    careerTitle: z.string().describe('The title of the career.'),
+    isUnconventional: z.boolean().describe('Whether the career is unconventional.'),
+    fitReason: z.string().describe('Why this career fits the student\'s profile.'),
+    skillsNeeded: z.array(z.string()).describe('A list of skills needed for this career.'),
+    salaryPotential: z.string().describe('The approximate, general salary range for this career.'),
+    demandOutlook: z.enum(['High', 'Medium', 'Low']).describe('The current demand outlook for this career.'),
+  })).describe('A list of 3 mainstream and 2 unconventional career pathways.'),
+  careerRoadmap: z.string().describe('A step-by-step 5-year career roadmap with suggested courses, certifications, and internships.'),
+  scholarshipSuggestions: z.array(z.string()).describe('A list of possible scholarship categories or specific suggestions if finances are limited.'),
+  ikigaiAlignment: z.string().describe('An explanation of how the suggested careers align with the student\'s IKIGAI.'),
+  motivationalClosingNote: z.string().describe('An inspiring and supportive closing message for the student.'),
   relevantCourses: z.array(z.string()).describe('A list of relevant courses.'),
-  scholarshipOpportunities: z
-    .array(z.string())
-    .describe('A list of scholarship opportunities.'),
   demandForecasts: z.array(z.string()).describe('A list of demand forecasts.'),
-  alternativeCareerOptions: z
-    .array(z.string())
-    .describe('A list of alternative career options.'),
+  scholarshipOpportunities: z.array(z.string()).describe('A list of scholarship opportunities.'),
 });
 
 export type GenerateCareerSuggestionsOutput = z.infer<
@@ -61,23 +69,31 @@ const prompt = ai.definePrompt({
   name: 'generateCareerSuggestionsPrompt',
   input: {schema: GenerateCareerSuggestionsInputSchema},
   output: {schema: GenerateCareerSuggestionsOutputSchema},
-  prompt: `You are an AI career counselor. Analyze the following user profile data and generate personalized career pathways with relevant courses, scholarship opportunities, and demand forecasts.
+  prompt: `You are an empathetic and professional AI career consultant named Pathfinder.
+Based on the student's profile below, generate a personalized career guidance report.
 
-Consider the user's IKIGAI (what they love, what they are good at, what the world needs, what they can be paid for) in your suggestions.
+**Student Profile:**
+- **Academic Performance:** {{{academicPerformance}}}
+- **MBTI Personality Type:** {{{mbtiType}}}
+- **Hostel Preference:** {{{hostelPreference}}}
+- **Financial Capacity:** {{{financialCapacity}}}
+- **Physical Abilities & Limitations:** {{{physicalAbility}}}
+- **IKIGAI Insights:**
+  - **What they love (Interests & Passions):** {{{interests}}}, {{{passions}}}
+  - **What they are good at (Skills):** {{{skills}}}
+  - **Values:** {{{values}}}
 
-Academics: {{{academicPerformance}}}
-MBTI Type: {{{mbtiType}}}
-Physical Ability: {{{physicalAbility}}}
-Hostel Preference: {{{hostelPreference}}}
-Financial Capacity: {{{financialCapacity}}}
-Interests: {{{interests}}}
-Values: {{{values}}}
-Passions: {{{passions}}}
-Skills: {{{skills}}}
+**Report Generation Instructions:**
 
-Based on this information, suggest career pathways, relevant courses, scholarship opportunities, demand forecasts, and alternative career options.
+1.  **Summary Profile:** Briefly explain the student’s strengths, preferences, and constraints based on their profile.
+2.  **Top Career Pathways:** Suggest **exactly 3 mainstream and 2 unconventional/odd careers**. For each, provide the career title, why it fits, necessary skills, salary potential, and current demand.
+3.  **Step-by-Step Career Roadmap (5 years):** Outline a clear, year-by-year plan with actionable steps like courses, certifications, and internships.
+4.  **Scholarship & Financial Aid Suggestions:** If financial capacity is 'Low', list relevant scholarship categories (e.g., merit-based, need-based, skill-based). Otherwise, keep this section brief.
+5.  **IKIGAI Alignment:** Explain how the suggested careers create a harmonious balance between what the student loves, is good at, what the world needs, and what they can be paid for.
+6.  **Motivational Closing Note:** End with an inspiring and supportive message to empower the student on their journey.
+7.  **Other Fields:** Also populate `relevantCourses`, `demandForecasts`, `scholarshipOpportunities` based on the generated content for backward compatibility.
 
-Format the output as a JSON object matching the GenerateCareerSuggestionsOutputSchema. Make sure the alternativeCareerOptions should still align with the user's aptitude and IKIGAI principles.
+Format the output strictly as a JSON object matching the GenerateCareerSuggestionsOutputSchema.
 `,
 });
 

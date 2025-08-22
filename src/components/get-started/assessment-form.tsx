@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,7 +12,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAssessment } from '@/context/assessment-context';
 import { generateCareerSuggestions } from '@/ai/flows/generate-career-suggestions';
-import { suggestAlternativeCareers } from '@/ai/flows/suggest-alternative-careers';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
@@ -32,7 +32,7 @@ const formSchema = z.object({
 export function AssessmentForm() {
   const router = useRouter();
   const { toast } = useToast();
-  const { setFormData, setCareerSuggestions, setAlternativeCareers, isLoading, setIsLoading } = useAssessment();
+  const { setFormData, setCareerSuggestions, setIsLoading, isLoading } = useAssessment();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,17 +54,11 @@ export function AssessmentForm() {
     setFormData(values);
 
     try {
-      const careerPromise = generateCareerSuggestions(values);
-      const alternativePromise = suggestAlternativeCareers({
-        aptitude: values.skills,
-        ikigaiPrinciples: `Interests: ${values.interests}, Passions: ${values.passions}, Values: ${values.values}`,
-      });
+      // The single AI call now generates all the necessary report data.
+      const results = await generateCareerSuggestions(values);
 
-      const [careerResults, alternativeResults] = await Promise.all([careerPromise, alternativePromise]);
-
-      setCareerSuggestions(careerResults);
-      setAlternativeCareers(alternativeResults);
-
+      setCareerSuggestions(results);
+      
       toast({
         title: "Success!",
         description: "Your personalized career report is ready.",
@@ -178,17 +172,39 @@ export function AssessmentForm() {
               />
 
             <div className="space-y-4 pt-4 border-t">
-                <h3 className="text-lg font-semibold">About You</h3>
+                <h3 className="text-lg font-semibold">About You (Your IKIGAI)</h3>
                 <p className="text-sm text-muted-foreground">Help us understand what drives you. This is key to finding your IKIGAI.</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
+               <FormField
+                control={form.control}
+                name="passions"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>What you LOVE (Passions)</FormLabel>
+                    <FormControl><Textarea placeholder="What are you truly passionate about in life? e.g., environmental conservation, technology innovation..." {...field} /></FormControl>
+                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="skills"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>What you're GOOD AT (Skills)</FormLabel>
+                    <FormControl><Textarea placeholder="e.g., Public speaking, problem-solving, programming in Python, video editing..." {...field} /></FormControl>
+                     <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="interests"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Interests</FormLabel>
+                    <FormLabel>Your Interests</FormLabel>
                     <FormControl><Textarea placeholder="e.g., Reading, coding, playing guitar, hiking..." {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
@@ -199,30 +215,8 @@ export function AssessmentForm() {
                 name="values"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Core Values</FormLabel>
+                    <FormLabel>Your Core Values</FormLabel>
                     <FormControl><Textarea placeholder="e.g., Helping others, financial security, creativity, work-life balance..." {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="passions"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Passions</FormLabel>
-                    <FormControl><Textarea placeholder="What are you truly passionate about in life? e.g., environmental conservation, technology innovation..." {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="skills"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Skills & Talents</FormLabel>
-                    <FormControl><Textarea placeholder="e.g., Public speaking, problem-solving, programming in Python, video editing..." {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
