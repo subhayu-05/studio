@@ -1,8 +1,10 @@
 
+
+import { AuthLayout } from "@/components/common/auth-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Search } from "lucide-react";
 
-export default function ScholarshipsPage() {
+function ScholarshipsContent() {
     return (
         <div className="container mx-auto px-4 py-12">
             <div className="text-center mb-12">
@@ -32,4 +34,12 @@ export default function ScholarshipsPage() {
             </Card>
         </div>
     );
+}
+
+export default function ScholarshipsPage() {
+    return (
+        <AuthLayout>
+            <ScholarshipsContent />
+        </AuthLayout>
+    )
 }

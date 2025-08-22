@@ -1,8 +1,9 @@
 
+import { AuthLayout } from "@/components/common/auth-layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
 
-export default function ContactPage() {
+function ContactContent() {
     return (
         <div className="container mx-auto px-4 py-12">
             <div className="text-center mb-12">
@@ -63,4 +64,12 @@ export default function ContactPage() {
             </div>
         </div>
     );
+}
+
+export default function ContactPage() {
+    return (
+        <AuthLayout>
+            <ContactContent />
+        </AuthLayout>
+    )
 }

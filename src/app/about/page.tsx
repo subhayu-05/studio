@@ -1,8 +1,9 @@
 
+import { AuthLayout } from "@/components/common/auth-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Target, Users, Lightbulb } from "lucide-react";
 
-export default function AboutPage() {
+function AboutContent() {
     return (
         <div className="container mx-auto px-4 py-12">
             <div className="text-center mb-16">
@@ -59,4 +60,12 @@ export default function AboutPage() {
             </div>
         </div>
     );
+}
+
+export default function AboutPage() {
+    return (
+        <AuthLayout>
+            <AboutContent />
+        </AuthLayout>
+    )
 }

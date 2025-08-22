@@ -1,7 +1,8 @@
 
+import { AuthLayout } from "@/components/common/auth-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default function PrivacyPolicyPage() {
+function PrivacyPolicyContent() {
     return (
         <div className="container mx-auto px-4 py-12 max-w-4xl">
             <div className="text-center mb-12">
@@ -55,4 +56,13 @@ export default function PrivacyPolicyPage() {
             </Card>
         </div>
     );
+}
+
+
+export default function PrivacyPolicyPage() {
+    return (
+        <AuthLayout>
+            <PrivacyPolicyContent />
+        </AuthLayout>
+    )
 }

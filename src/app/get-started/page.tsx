@@ -1,7 +1,8 @@
 
+import { AuthLayout } from "@/components/common/auth-layout";
 import { AssessmentForm } from "@/components/get-started/assessment-form";
 
-export default function GetStartedPage() {
+function GetStartedContent() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-12">
       <div className="text-center mb-10">
@@ -13,4 +14,12 @@ export default function GetStartedPage() {
       <AssessmentForm />
     </div>
   );
+}
+
+export default function GetStartedPage() {
+    return (
+        <AuthLayout>
+            <GetStartedContent />
+        </AuthLayout>
+    )
 }

@@ -1,0 +1,105 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CheckCircle2, Circle, FileText, LucideIcon, PenSquare } from 'lucide-react';
+import Link from 'next/link';
+import { useAssessment } from '@/context/assessment-context';
+import { IkigaiVisualization } from '@/components/careers/ikigai-visualization';
+import { useEffect, useState } from 'react';
+import { useAuth } from '@/context/auth-context';
+
+const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, status: 'Completed' | 'Pending', href: string, icon: LucideIcon }) => (
+  <Link href={href}>
+    <Card className="h-full group hover:border-primary transition-colors duration-300 transform hover:-translate-y-1 hover:shadow-xl bg-card/60 backdrop-blur-sm">
+      <CardContent className="p-6 flex flex-col items-center text-center">
+        <div className="flex items-center justify-center mb-4">
+          <Icon className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
+        </div>
+        <h3 className="font-semibold text-lg mb-2">{title}</h3>
+        <div className="flex items-center gap-2 text-sm">
+          {status === 'Completed' ? <CheckCircle2 className="w-5 h-5 text-green-500" /> : <Circle className="w-5 h-5 text-yellow-500" />}
+          <span className={status === 'Completed' ? 'text-green-500' : 'text-yellow-500'}>{status}</span>
+        </div>
+      </CardContent>
+    </Card>
+  </Link>
+);
+
+
+export default function DashboardPage() {
+  const { formData } = useAssessment();
+  const { user } = useAuth();
+  const [greeting, setGreeting] = useState('');
+
+  useEffect(() => {
+    const hours = new Date().getHours();
+    const displayName = user?.displayName?.split(' ')[0] || 'User';
+
+    if (hours < 12) {
+      setGreeting(`Good morning, ${displayName}!`);
+    } else if (hours < 18) {
+      setGreeting(`Good afternoon, ${displayName}!`);
+    } else {
+      setGreeting(`Good evening, ${displayName}.`);
+    }
+  }, [user]);
+
+  const hasCompletedAcademics = !!formData?.academicPerformance;
+  const hasCompletedPsychological = !!formData?.mbtiType;
+  const hasCompletedPhysical = !!formData?.physicalAbility;
+  const hasCompletedFinancial = !!formData?.financialCapacity;
+
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <section className="mb-12">
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">
+          {greeting}
+        </h1>
+        <p className="mt-2 text-lg text-muted-foreground">
+          You've taken the first step by setting up your academic profile. Let's continue building your path.
+        </p>
+      </section>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Left Column */}
+        <div className="lg:col-span-2 space-y-8">
+          <Card className="bg-card/60 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-2xl">Your Next Step</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CardDescription className="mb-4">
+                Understanding your personality is crucial for finding a fulfilling career. The MBTI assessment will help us tailor suggestions to your unique traits.
+              </CardDescription>
+              <Button asChild size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow">
+                <Link href="/assessments">Take the MBTI Test</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card/60 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-2xl">My Assessments Overview</CardTitle>
+              <CardDescription>Complete all assessments to unlock your full career pathway.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <AssessmentCard title="Academics" status={hasCompletedAcademics ? "Completed" : "Pending"} href="/assessments" icon={FileText} />
+                <AssessmentCard title="Psychological (MBTI)" status={hasCompletedPsychological ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
+                <AssessmentCard title="Physical & Lifestyle" status={hasCompletedPhysical ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
+                <AssessmentCard title="Financial" status={hasCompletedFinancial ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Right Column (Ikigai) */}
+        <div className="lg:col-span-1">
+          <IkigaiVisualization />
+        </div>
+      </div>
+    </div>
+  );
+}

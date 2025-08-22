@@ -1,6 +1,8 @@
+
+import { AuthLayout } from "@/components/common/auth-layout";
 import { ChatInterface } from "@/components/chatbot/chat-interface";
 
-export default function ChatbotPage() {
+function ChatbotContent() {
     return (
         <div className="container mx-auto max-w-3xl px-4 py-12 h-full flex flex-col">
             <div className="text-center mb-8">
@@ -12,4 +14,12 @@ export default function ChatbotPage() {
             <ChatInterface />
         </div>
     );
+}
+
+export default function ChatbotPage() {
+    return (
+        <AuthLayout>
+            <ChatbotContent />
+        </AuthLayout>
+    )
 }
