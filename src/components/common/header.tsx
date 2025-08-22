@@ -201,7 +201,7 @@ export function Header() {
       </aside>
 
       {/* Mobile Header */}
-      <header className="md:hidden sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
+      <header className="md:hidden sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
         <div className="container flex h-16 items-center justify-between">
           <Link href="/dashboard" className="flex items-center gap-2">
             <Compass className="h-6 w-6 text-primary" />
@@ -213,20 +213,22 @@ export function Header() {
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-6 w-6" />
                   <span className="sr-only">Open menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-xs bg-background/90 backdrop-blur-xl">
-                 <div className="p-4 flex flex-col h-full">
-                    <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg mb-8">
-                      <Compass className="h-6 w-6 text-primary" />
-                      <span>CareerCompass</span>
-                    </Link>
-                    <div className="flex flex-col gap-4">
+              <SheetContent side="right" className="w-full max-w-sm bg-background/95 backdrop-blur-xl p-0">
+                 <div className="flex flex-col h-full">
+                    <div className="p-4 border-b">
+                        <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg" onClick={() => setIsMobileMenuOpen(false)}>
+                          <Compass className="h-6 w-6 text-primary" />
+                          <span>CareerCompass</span>
+                        </Link>
+                    </div>
+                    <div className="flex-grow p-4">
                       <NavLinks isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
                     </div>
-                     <div className="mt-auto">
+                     <div className="p-4 border-t">
                           <Button asChild className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
                               <Link href="/get-started" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
                           </Button>

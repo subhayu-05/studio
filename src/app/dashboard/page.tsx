@@ -14,11 +14,11 @@ import { Footer } from '@/components/common/footer';
 const AssessmentCard = ({ title, status, href, icon: Icon }: { title: string, status: 'Completed' | 'Pending', href: string, icon: LucideIcon }) => (
   <Link href={href}>
     <Card className="h-full group hover:border-primary transition-colors duration-300 transform hover:-translate-y-1 hover:shadow-xl bg-card/60 backdrop-blur-sm">
-      <CardContent className="p-6 flex flex-col items-center text-center">
+      <CardContent className="p-4 sm:p-6 flex flex-col items-center text-center">
         <div className="flex items-center justify-center mb-4">
           <Icon className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors" />
         </div>
-        <h3 className="font-semibold text-lg mb-2">{title}</h3>
+        <h3 className="font-semibold text-base sm:text-lg mb-2">{title}</h3>
         <div className="flex items-center gap-2 text-sm">
           {status === 'Completed' ? <CheckCircle2 className="w-5 h-5 text-green-500" /> : <Circle className="w-5 h-5 text-yellow-500" />}
           <span className={status === 'Completed' ? 'text-green-500' : 'text-yellow-500'}>{status}</span>
@@ -53,11 +53,11 @@ function DashboardContent() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <section className="mb-12">
+      <section className="mb-8 sm:mb-12">
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">
           {greeting}
         </h1>
-        <p className="mt-2 text-lg text-muted-foreground">
+        <p className="mt-2 text-base sm:text-lg text-muted-foreground">
           You've taken the first step by setting up your academic profile. Let's continue building your path.
         </p>
       </section>
@@ -67,13 +67,13 @@ function DashboardContent() {
         <div className="lg:col-span-2 space-y-8">
           <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle className="text-2xl">Your Next Step</CardTitle>
+              <CardTitle className="text-xl sm:text-2xl">Your Next Step</CardTitle>
             </CardHeader>
             <CardContent>
-              <CardDescription className="mb-4">
+              <CardDescription className="mb-4 text-sm sm:text-base">
                 Understanding your personality is crucial for finding a fulfilling career. The MBTI assessment will help us tailor suggestions to your unique traits.
               </CardDescription>
-              <Button asChild size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow">
+              <Button asChild size="lg" className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow w-full sm:w-auto">
                 <Link href="/assessments">Take the MBTI Test</Link>
               </Button>
             </CardContent>
@@ -81,11 +81,11 @@ function DashboardContent() {
 
           <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle className="text-2xl">My Assessments Overview</CardTitle>
-              <CardDescription>Complete all assessments to unlock your full career pathway.</CardDescription>
+              <CardTitle className="text-xl sm:text-2xl">My Assessments Overview</CardTitle>
+              <CardDescription className="text-sm sm:text-base">Complete all assessments to unlock your full career pathway.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 sm:gap-6">
                 <AssessmentCard title="Academics" status={hasCompletedAcademics ? "Completed" : "Pending"} href="/assessments" icon={FileText} />
                 <AssessmentCard title="Psychological (MBTI)" status={hasCompletedPsychological ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
                 <AssessmentCard title="Physical & Lifestyle" status={hasCompletedPhysical ? "Completed" : "Pending"} href="/assessments" icon={PenSquare} />
