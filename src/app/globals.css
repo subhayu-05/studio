@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --background: 224 44% 97%; /* Lighter, almost white blue */
+    --background: 240 10% 96%; /* Light lavender-grey */
     --foreground: 225 25% 15%;
 
-    --card: 224 44% 99%;
+    --card: 0 0% 100%;
     --card-foreground: 225 25% 15%;
 
-    --popover: 224 44% 99%;
+    --popover: 0 0% 100%;
     --popover-foreground: 225 25% 15%;
 
     --primary: 217 91% 60%; /* #2563EB - A strong, trustworthy blue */
@@ -103,41 +103,8 @@
   }
 }
 
-html {
-  --grain-opacity: 0.03;
-  --grain-size: 250px;
-}
-
-html.dark {
-  --grain-opacity: 0.02;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at top left, hsl(var(--primary) / 0.1), transparent 40%),
-    radial-gradient(circle at bottom right, hsl(var(--accent) / 0.1), transparent 40%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 700 700' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  background-size: cover, var(--grain-size);
-  opacity: var(--grain-opacity);
-  animation: grain 8s steps(10) infinite;
-}
-
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  20% { transform: translate(-15%, 5%); }
-  30% { transform: translate(7%, -25%); }
-  40% { transform: translate(-5%, 25%); }
-  50% { transform: translate(-15%, 10%); }
-  60% { transform: translate(15%, 0%); }
-  70% { transform: translate(0%, 15%); }
-  80% { transform: translate(3%, 35%); }
-  90% { transform: translate(-10%, 10%); }
+@layer components {
+    .shadow-soft {
+        box-shadow: 0 4px 12px hsl(var(--foreground) / 0.05);
+    }
 }
