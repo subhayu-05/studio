@@ -4,7 +4,7 @@ import { ChatInterface } from "@/components/chatbot/chat-interface";
 
 function ChatbotContent() {
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-12 h-full flex flex-col">
+        <div className="container mx-auto max-w-3xl px-4 py-12 flex flex-col flex-grow">
             <div className="text-center mb-8">
                 <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">AI Career Counselor</h1>
                 <p className="mt-2 max-w-2xl mx-auto text-lg text-muted-foreground">
@@ -18,10 +18,6 @@ function ChatbotContent() {
 
 export default function ChatbotPage() {
     return (
-        <div className="flex-1 flex flex-col h-[calc(100vh-theme(spacing.16))]">
-            <main className="flex-grow overflow-y-auto">
-                <ChatbotContent />
-            </main>
-        </div>
+        <ChatbotContent />
     );
 }

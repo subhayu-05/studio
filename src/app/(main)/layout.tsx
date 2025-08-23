@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sidebar } from "@/components/common/sidebar";
+import { Footer } from "@/components/common/footer";
 
 export default function MainLayout({
   children,
@@ -23,7 +24,6 @@ export default function MainLayout({
   }, [user, loading, router]);
 
   // Show a loading spinner until Firebase has checked auth.
-  // This prevents any child components from rendering and attempting to fetch data prematurely.
   if (loading) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
@@ -48,9 +48,10 @@ export default function MainLayout({
       <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
       <div className="flex-1 flex flex-col md:pl-64">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <main className="flex-grow overflow-y-auto">
+        <main className="flex-grow overflow-y-auto flex flex-col">
             {children}
         </main>
+        <Footer />
       </div>
     </div>
   );
