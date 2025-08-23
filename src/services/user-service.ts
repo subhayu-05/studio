@@ -29,13 +29,14 @@ export async function getUserData(userId: string) {
 export async function getDailyTip() {
     try {
         const tipsCollection = collection(db, 'dailyTips');
-        // Get a random document. Firestore doesn't have a native "random" function,
-        // so we'll fetch one document to simulate this for now.
-        const q = query(tipsCollection, limit(1));
-        const querySnapshot = await getDocs(q);
+        // Firestore security rules for collection queries are restrictive.
+        // Fetching all documents and then picking one randomly on the server
+        // is more compatible with the security model than attempting a random query.
+        const querySnapshot = await getDocs(tipsCollection);
         if (!querySnapshot.empty) {
-            const doc = querySnapshot.docs[0];
-            return { id: doc.id, ...doc.data() };
+            const tips = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const randomIndex = Math.floor(Math.random() * tips.length);
+            return tips[randomIndex];
         }
         return null;
     } catch (error) {
@@ -65,3 +66,4 @@ export async function getUpcomingSession(userId: string) {
         return null;
     }
 }
+
