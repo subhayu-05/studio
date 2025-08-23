@@ -1,30 +1,18 @@
 
-import { Header } from "@/components/common/header";
-import { Footer } from "@/components/common/footer";
-import { AssessmentForm } from "@/components/get-started/assessment-form";
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-function GetStartedContent() {
-  return (
-    <div className="container mx-auto max-w-4xl px-4 py-12">
-      <div className="text-center mb-10">
-        <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/70">Your Journey Starts Here</h1>
-        <p className="mt-2 max-w-2xl mx-auto text-lg text-muted-foreground">
-          Provide your details so our AI can craft personalized career guidance just for you.
-        </p>
-      </div>
-      <AssessmentForm />
-    </div>
-  );
-}
+// This page is now an alias for /assessments for legacy URLs.
+export default function GetStartedRedirectPage() {
+    const router = useRouter();
+    useEffect(() => {
+        router.replace('/assessments');
+    }, [router]);
 
-export default function GetStartedPage() {
     return (
-        <div className="flex flex-col min-h-screen bg-background">
-            <Header />
-            <main className="flex-grow p-4 md:p-8">
-                <GetStartedContent />
-            </main>
-            <Footer />
-        </div>
-    )
+       <div className="flex h-screen w-full items-center justify-center bg-background">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    );
 }

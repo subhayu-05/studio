@@ -3,23 +3,25 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Compass, Menu, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, X, LogOut, User } from 'lucide-react';
+import { Compass, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, X, LogOut, User, Sparkles, Settings, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { useState, useEffect } from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+import { Sheet, SheetContent } from '../ui/sheet';
 import { useAuth } from '@/hooks/use-auth';
 import { getAuth, signOut } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase-config';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/profile', label: 'My Profile', icon: User },
   { href: '/assessments', label: 'My Assessments', icon: ClipboardList },
   { href: '/careers', label: 'Full Pathway', icon: GraduationCap },
   { href: '/scholarships', label: 'Scholarships', icon: School },
+  { href: '/opportunities', label: 'Opportunities', icon: Sparkles },
   { href: '/chatbot', label: 'Chat with Mentor', icon: MessageSquare },
+  { href: '/profile', label: 'My Profile', icon: User },
 ];
 
 function NavContent() {
@@ -28,7 +30,7 @@ function NavContent() {
     return (
         <nav className="flex flex-col gap-y-2">
             {navItems.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive = pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard');
                 return (
                     <Link
                         key={item.href}
@@ -49,38 +51,53 @@ function NavContent() {
     );
 }
 
-function UserProfile() {
+function UserProfileArea() {
     const router = useRouter();
     const { user, profile } = useAuth();
     const auth = getAuth(firebaseApp);
 
     const handleLogout = async () => {
         await signOut(auth);
-        router.push('/');
+        router.push('/login');
     };
     
     const getInitials = (name: string) => {
-      if(!name) return '';
+      if(!name) return 'U';
       return name.split(' ').map(n => n[0]).join('').toUpperCase();
     }
 
     if(!user || !profile) return null;
 
     return (
-        <div className="flex items-center gap-x-4 px-2">
-            <Avatar className="h-10 w-10">
-                <AvatarImage src={user.photoURL || ''} alt={profile.fullName || 'User'} />
-                <AvatarFallback>{getInitials(profile.fullName)}</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-                 <p className="text-sm font-semibold leading-6 text-foreground">{profile.fullName}</p>
-                 <p className="truncate text-xs leading-5 text-muted-foreground">{user.email}</p>
-            </div>
-            <Button variant="ghost" size="icon" onClick={handleLogout}>
-                <LogOut className="h-5 w-5 text-muted-foreground hover:text-foreground" />
-                <span className="sr-only">Log out</span>
-            </Button>
-        </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <div className="flex items-center gap-x-4 px-2 py-2 rounded-lg hover:bg-muted cursor-pointer transition-colors">
+              <Avatar className="h-10 w-10">
+                  <AvatarImage src={user.photoURL || ''} alt={profile.fullName || 'User'} />
+                  <AvatarFallback>{getInitials(profile.fullName)}</AvatarFallback>
+              </Avatar>
+              <div className="flex-1">
+                   <p className="text-sm font-semibold leading-6 text-foreground">{profile.fullName}</p>
+                   <p className="truncate text-xs leading-5 text-muted-foreground">{user.email}</p>
+              </div>
+          </div>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56" align="end" forceMount>
+             <DropdownMenuItem onClick={() => router.push('/settings')}>
+                <Settings className="mr-2 h-4 w-4" />
+                <span>Settings</span>
+            </DropdownMenuItem>
+             <DropdownMenuItem onClick={() => router.push('/help')}>
+                <HelpCircle className="mr-2 h-4 w-4" />
+                <span>Help</span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Log out</span>
+            </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     )
 }
 
@@ -98,7 +115,7 @@ export function Sidebar({ isOpen, setIsOpen }: { isOpen: boolean, setIsOpen: (op
             <div className="flex-1">
                  <NavContent />
             </div>
-            <UserProfile />
+            <UserProfileArea />
         </div>
     );
 
