@@ -35,7 +35,7 @@ export function ChatInterface() {
                 }
             ]);
         }
-    }, [profile]);
+    }, [profile, messages.length]);
 
 
     useEffect(() => {
