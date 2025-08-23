@@ -143,8 +143,14 @@ export default function LoginPage() {
 
 
   const toggleMode = () => {
-    setMode(prev => prev === 'login' ? 'register' : 'login');
-    form.reset();
+    const newMode = mode === 'login' ? 'register' : 'login';
+    setMode(newMode);
+    router.replace(`/login?mode=${newMode}`, { scroll: false });
+    form.reset({
+        email: '',
+        password: '',
+        ...(newMode === 'register' && { fullName: '' }),
+    });
   };
 
   return (
@@ -241,3 +247,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    
