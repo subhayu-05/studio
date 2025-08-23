@@ -94,7 +94,7 @@ function DashboardContent() {
   const assessmentCompleted = progress >= 50;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-6 max-w-md">
+    <div className="container mx-auto px-4 py-8 space-y-6">
       {/* Welcome Card */}
       <Card className="bg-card/80 border-none shadow-soft">
         <CardHeader>
@@ -126,7 +126,7 @@ function DashboardContent() {
             <Carousel opts={{ align: "start", loop: false }}>
               <CarouselContent className="-ml-2">
                 {careerSuggestions.topCareerPathways.slice(0,3).map((career, index) => (
-                  <CarouselItem key={index} className="pl-2 basis-2/3">
+                  <CarouselItem key={index} className="pl-2 basis-2/3 md:basis-1/3">
                     <Link href="/careers" className="block">
                       <div className="p-4 bg-muted rounded-lg aspect-square flex flex-col justify-center items-center text-center gap-2 transition-transform hover:scale-105">
                          <div className="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center">

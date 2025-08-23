@@ -2,27 +2,16 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { Compass, Menu, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, ChevronLeft, ChevronRight, LogOut, User } from 'lucide-react';
+import { Compass, Menu, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '../ui/sheet';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useAuth } from '@/hooks/use-auth';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getAuth, signOut } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase-config';
-import { useAuth } from '@/hooks/use-auth';
-
-const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/assessments', label: 'My Assessments', icon: ClipboardList },
-  { href: '/careers', label: 'Full Pathway', icon: GraduationCap },
-  { href: '/scholarships', label: 'Scholarships', icon: School },
-  { href: '/chatbot', label: 'Chat with Mentor', icon: MessageSquare },
-];
-
+import { useRouter } from 'next/navigation';
+import { User, LogOut } from 'lucide-react';
 
 function ThemeToggle() {
     const [theme, setTheme] = useState('light');
@@ -61,6 +50,7 @@ function ThemeToggle() {
     )
 }
 
+
 function UserProfile() {
     const router = useRouter();
     const { user, profile } = useAuth();
@@ -72,6 +62,7 @@ function UserProfile() {
     };
     
     const getInitials = (name: string) => {
+      if (!name) return '';
       return name.split(' ').map(n => n[0]).join('').toUpperCase();
     }
 
@@ -106,23 +97,23 @@ function UserProfile() {
     );
 }
 
-export function Header() {
+export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
   const { user } = useAuth();
 
   if (!user) return null;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm md:hidden">
-      <div className="container flex h-16 items-center justify-between px-4">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <Compass className="h-6 w-6 text-primary" />
-          <span className="font-bold">CareerCompass</span>
-        </Link>
-        <div className="flex items-center gap-1">
-            <ThemeToggle />
-            <UserProfile />
+    <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b bg-background px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
+        <Button variant="ghost" size="icon" className="md:hidden" onClick={onMenuClick}>
+            <Menu className="h-6 w-6" />
+            <span className="sr-only">Toggle navigation menu</span>
+        </Button>
+        <div className="flex flex-1 justify-end gap-x-4 self-stretch lg:gap-x-6">
+            <div className="flex items-center gap-x-2">
+                <ThemeToggle />
+                <UserProfile />
+            </div>
         </div>
-      </div>
     </header>
   );
 }
