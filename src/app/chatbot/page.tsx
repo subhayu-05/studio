@@ -1,6 +1,5 @@
 
-import { Header } from "@/components/common/header";
-import { Footer } from "@/components/common/footer";
+'use client';
 import { ChatInterface } from "@/components/chatbot/chat-interface";
 
 function ChatbotContent() {
@@ -17,16 +16,12 @@ function ChatbotContent() {
     );
 }
 
-export default function ChatbotPage({ params }: { params: {} }) {
+export default function ChatbotPage() {
     return (
-        <div className="flex flex-col md:flex-row min-h-screen bg-background">
-            <Header />
-            <div className="flex-1 flex flex-col h-screen md:h-auto">
-                <main className="flex-grow p-4 md:p-8 overflow-y-auto h-[calc(100vh-theme(spacing.32))]">
-                    <ChatbotContent />
-                </main>
-                <Footer />
-            </div>
+        <div className="flex-1 flex flex-col h-[calc(100vh-theme(spacing.16))]">
+            <main className="flex-grow overflow-y-auto">
+                <ChatbotContent />
+            </main>
         </div>
-    )
+    );
 }
