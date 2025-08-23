@@ -46,10 +46,10 @@ export async function getDailyTip() {
 
 export async function getUpcomingSession(userId: string) {
      try {
-        const sessionsCollection = collection(db, 'sessions');
+        // Querying a subcollection for sessions is more secure and scalable.
+        const sessionsCollection = collection(db, 'users', userId, 'sessions');
         const q = query(
             sessionsCollection,
-            where('userId', '==', userId),
             where('dateTime', '>', new Date()),
             orderBy('dateTime', 'asc'),
             limit(1)
