@@ -59,13 +59,20 @@ export function AssessmentForm() {
     if (user) {
       getUserData(user.uid).then(data => {
         if (data) {
-          const mergedData = { ...defaultFormValues, ...data };
-          form.reset(mergedData);
-          setFormData(mergedData);
+          // Ensure all keys in defaultFormValues are present in the data from Firestore.
+          // If a key is missing in `data`, it will be initialized from `defaultFormValues`.
+          const initialData = { ...defaultFormValues, ...data };
+          form.reset(initialData);
+          setFormData(initialData);
+        } else {
+          // If no data is found, reset with default empty values.
+          form.reset(defaultFormValues);
+          setFormData(defaultFormValues);
         }
       });
     }
   }, [user, form, setFormData]);
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) {
