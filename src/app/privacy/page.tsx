@@ -69,7 +69,7 @@ function PrivacyPolicyContent() {
 }
 
 
-export default function PrivacyPolicyPage() {
+export default function PrivacyPolicyPage({ params }: { params: {} }) {
     return (
        <div className="flex flex-col md:flex-row min-h-screen bg-background">
             <Header />

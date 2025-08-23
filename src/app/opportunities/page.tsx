@@ -36,7 +36,7 @@ function OpportunitiesContent() {
     );
 }
 
-export default function OpportunitiesPage() {
+export default function OpportunitiesPage({ params }: { params: {} }) {
     return (
         <div className="flex flex-col min-h-screen bg-background">
             <Header />

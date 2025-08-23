@@ -63,7 +63,7 @@ function AboutContent() {
     );
 }
 
-export default function AboutPage() {
+export default function AboutPage({ params }: { params: {} }) {
     return (
         <div className="flex flex-col md:flex-row min-h-screen bg-background">
             <Header />

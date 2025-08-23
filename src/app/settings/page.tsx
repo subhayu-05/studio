@@ -33,7 +33,7 @@ function SettingsContent() {
     );
 }
 
-export default function SettingsPage() {
+export default function SettingsPage({ params }: { params: {} }) {
     return (
         <div className="flex flex-col min-h-screen bg-background">
             <Header />

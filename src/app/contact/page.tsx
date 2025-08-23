@@ -67,7 +67,7 @@ function ContactContent() {
     );
 }
 
-export default function ContactPage() {
+export default function ContactPage({ params }: { params: {} }) {
     return (
         <div className="flex flex-col md:flex-row min-h-screen bg-background">
             <Header />

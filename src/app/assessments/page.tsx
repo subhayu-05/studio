@@ -15,7 +15,7 @@ function AssessmentsContent() {
   );
 }
 
-export default function AssessmentsPage() {
+export default function AssessmentsPage({ params }: { params: {} }) {
     return (
         <AssessmentsContent />
     )

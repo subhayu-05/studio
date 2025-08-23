@@ -9,7 +9,7 @@ function CareersContent() {
   return <ResultsDisplay />;
 }
 
-export default function CareersPage() {
+export default function CareersPage({ params }: { params: {} }) {
   return (
     <div className="flex flex-col min-h-screen bg-background">
         <Header />

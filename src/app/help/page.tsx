@@ -33,7 +33,7 @@ function HelpContent() {
     );
 }
 
-export default function HelpPage() {
+export default function HelpPage({ params }: { params: {} }) {
     return (
         <div className="flex flex-col min-h-screen bg-background">
             <Header />
