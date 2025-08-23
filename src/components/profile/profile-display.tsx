@@ -1,6 +1,8 @@
+
 'use client';
 
 import { analyzeUserProfile } from "@/ai/flows/analyze-user-profile";
+import { type AnalyzeUserProfileOutput } from "@/lib/profile-types";
 import { useAuth } from "@/hooks/use-auth";
 import { getUserData } from "@/services/user-service";
 import { useEffect, useState } from "react";
@@ -55,7 +57,7 @@ function ProfileSkeleton() {
 
 export function ProfileDisplay() {
     const { user, profile } = useAuth();
-    const [analysis, setAnalysis] = useState<any>(null);
+    const [analysis, setAnalysis] = useState<AnalyzeUserProfileOutput | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
