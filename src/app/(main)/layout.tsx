@@ -11,7 +11,7 @@ export default function MainLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, loading, profile } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -22,17 +22,27 @@ export default function MainLayout({
     }
   }, [user, loading, router]);
 
-  // Show a loading spinner until Firebase has checked auth AND the user profile is loaded.
+  // Show a loading spinner until Firebase has checked auth.
   // This prevents any child components from rendering and attempting to fetch data prematurely.
-  if (loading || !user || !profile) {
+  if (loading) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
   }
+
+  if (!user) {
+    // While waiting for the redirect to happen, you can show a loader
+    // or null to prevent rendering the main layout for a flash.
+     return (
+      <div className="flex h-screen w-full items-center justify-center bg-background">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
   
-  // Only render the main layout if we have a user and their profile.
+  // Only render the main layout if we have a user.
   return (
     <div className="flex min-h-screen bg-background">
       <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
