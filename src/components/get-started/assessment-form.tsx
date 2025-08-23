@@ -16,6 +16,9 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { useAuth } from '@/hooks/use-auth';
+import { useEffect } from 'react';
+import { getUserData, saveUserData } from '@/services/user-service';
 
 const formSchema = z.object({
   academicPerformance: z.string().min(1, 'Academic performance is required.'),
@@ -33,6 +36,7 @@ export function AssessmentForm() {
   const router = useRouter();
   const { toast } = useToast();
   const { setFormData, setCareerSuggestions, setIsLoading, isLoading } = useAssessment();
+  const { user } = useAuth();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,14 +53,33 @@ export function AssessmentForm() {
     },
   });
 
+  useEffect(() => {
+    if (user) {
+      getUserData(user.uid).then(data => {
+        if (data) {
+          form.reset(data);
+          setFormData(data);
+        }
+      });
+    }
+  }, [user, form, setFormData]);
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!user) {
+      toast({
+        variant: "destructive",
+        title: "Not authenticated",
+        description: "You must be logged in to save your assessment.",
+      });
+      return;
+    }
+
     setIsLoading(true);
     setFormData(values);
 
     try {
-      // The single AI call now generates all the necessary report data.
+      await saveUserData(user.uid, { ...values, email: user.email! });
       const results = await generateCareerSuggestions(values);
-
       setCareerSuggestions(results);
       
       toast({
@@ -88,7 +111,7 @@ export function AssessmentForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Academic Performance</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger><SelectValue placeholder="Select your academic level" /></SelectTrigger>
                       </FormControl>
@@ -123,7 +146,7 @@ export function AssessmentForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Hostel Preference</FormLabel>
-                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger><SelectValue placeholder="Do you prefer to stay in a hostel?" /></SelectTrigger>
                       </FormControl>
@@ -143,7 +166,7 @@ export function AssessmentForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Financial Capacity for Education</FormLabel>
-                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger><SelectValue placeholder="Select your financial capacity" /></SelectTrigger>
                       </FormControl>

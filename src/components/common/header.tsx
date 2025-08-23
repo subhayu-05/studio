@@ -11,6 +11,9 @@ import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { getAuth, signOut } from 'firebase/auth';
+import { firebaseApp } from '@/lib/firebase-config';
+import { useAuth } from '@/hooks/use-auth';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -98,27 +101,33 @@ function ThemeToggle() {
 
 function UserProfile() {
     const router = useRouter();
+    const { user, profile } = useAuth();
+    const auth = getAuth(firebaseApp);
 
     const handleLogout = async () => {
-        // This would be handled by auth context if it existed
+        await signOut(auth);
         router.push('/');
     };
+    
+    const getInitials = (name: string) => {
+      return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    }
 
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                     <Avatar className="h-10 w-10">
-                        <AvatarImage src={''} alt={'User'} />
-                        <AvatarFallback>{'U'}</AvatarFallback>
+                        <AvatarImage src={user?.photoURL || ''} alt={profile?.fullName || 'User'} />
+                        <AvatarFallback>{profile?.fullName ? getInitials(profile.fullName) : 'U'}</AvatarFallback>
                     </Avatar>
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">Guest User</p>
-                        <p className="text-xs leading-none text-muted-foreground">guest@example.com</p>
+                        <p className="text-sm font-medium leading-none">{profile?.fullName || 'Guest User'}</p>
+                        <p className="text-xs leading-none text-muted-foreground">{user?.email || ''}</p>
                     </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />

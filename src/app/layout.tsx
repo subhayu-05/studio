@@ -5,6 +5,7 @@ import { AppProviders } from '@/context/app-providers';
 import { Toaster } from "@/components/ui/toaster";
 import { Inter } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import { AuthProvider } from '@/context/auth-context';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -21,10 +22,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={cn("font-sans antialiased", inter.variable)}>
-        <AppProviders>
-            {children}
-          <Toaster />
-        </AppProviders>
+        <AuthProvider>
+          <AppProviders>
+              {children}
+            <Toaster />
+          </AppProviders>
+        </AuthProvider>
       </body>
     </html>
   );
