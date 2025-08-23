@@ -5,8 +5,15 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Compass, Sparkles, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
 
 export function LandingPage() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
@@ -92,7 +99,7 @@ export function LandingPage() {
 
       <footer className="border-t bg-background/95 backdrop-blur-sm">
         <div className="container mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} CareerCompass AI. All Rights Reserved.</p>
+          <p>&copy; {year} CareerCompass AI. All Rights Reserved.</p>
            <div className="flex gap-x-4">
               <Link href="/about" className="hover:text-primary transition-colors">About</Link>
               <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
