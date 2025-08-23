@@ -2,7 +2,7 @@
 'use server';
 
 import { firebaseApp } from '@/lib/firebase-config';
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp, collection, getDocs, query, where, limit, orderBy } from 'firebase/firestore';
 
 const db = getFirestore(firebaseApp);
 
@@ -22,6 +22,46 @@ export async function getUserData(userId: string) {
     if (docSnap.exists()) {
         return docSnap.data();
     } else {
+        return null;
+    }
+}
+
+export async function getDailyTip() {
+    try {
+        const tipsCollection = collection(db, 'dailyTips');
+        // Get a random document. Firestore doesn't have a native "random" function,
+        // so we'll fetch one document to simulate this for now.
+        const q = query(tipsCollection, limit(1));
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+            const doc = querySnapshot.docs[0];
+            return { id: doc.id, ...doc.data() };
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching daily tip: ", error);
+        return null;
+    }
+}
+
+export async function getUpcomingSession(userId: string) {
+     try {
+        const sessionsCollection = collection(db, 'sessions');
+        const q = query(
+            sessionsCollection,
+            where('userId', '==', userId),
+            where('dateTime', '>', new Date()),
+            orderBy('dateTime', 'asc'),
+            limit(1)
+        );
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+            const doc = querySnapshot.docs[0];
+            return { id: doc.id, ...doc.data() };
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching upcoming session: ", error);
         return null;
     }
 }
