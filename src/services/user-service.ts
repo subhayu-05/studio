@@ -4,7 +4,7 @@
 import { firebaseApp } from '@/lib/firebase-config';
 import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 
-export const db = getFirestore(firebaseApp);
+const db = getFirestore(firebaseApp);
 
 export async function saveUserData(userId: string, data: any) {
   const userRef = doc(db, 'users', userId);
