@@ -55,6 +55,7 @@ function DashboardContent() {
   const [dailyTip, setDailyTip] = useState('');
 
   useEffect(() => {
+    // Moved greeting logic into useEffect to prevent hydration errors.
     const hours = new Date().getHours();
     const displayName = profile?.fullName?.split(' ')[0] || 'User';
 
@@ -65,9 +66,7 @@ function DashboardContent() {
     } else {
       setGreeting(`Good evening, ${displayName}!`);
     }
-  }, [profile]);
 
-  useEffect(() => {
     let completed = 0;
     const total = 2; // Profile and Assessment are the main steps
     if (profile?.fullName) completed++;
@@ -98,7 +97,7 @@ function DashboardContent() {
       {/* Welcome Card */}
       <Card className="bg-card/80 border-none shadow-soft">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-foreground">{greeting}</CardTitle>
+          <CardTitle className="text-2xl font-bold text-foreground">{greeting || 'Welcome!'}</CardTitle>
         </CardHeader>
       </Card>
 
@@ -210,3 +209,5 @@ export default function DashboardPage() {
         <DashboardContent />
     )
 }
+
+    
