@@ -5,7 +5,7 @@ import { useAssessment } from "@/context/assessment-context";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { Award, BookOpen, Briefcase, CalendarDays, DollarSign, Globe, Lightbulb, LinkIcon, Sparkles, Star, TrendingUp, User } from "lucide-react";
+import { Award, BookOpen, Briefcase, CalendarDays, Code, DollarSign, Gift, Globe, Group, Handshake, Lightbulb, LinkIcon, Mic, Sparkles, Star, Telescope, TrendingUp, User } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { IkigaiVisualization } from "./ikigai-visualization";
 import { ResultsSkeleton } from "./results-skeleton";
@@ -45,6 +45,20 @@ function CareerPathwayAccordion({ pathways }: { pathways: any[] }) {
         </Accordion>
     );
 }
+
+const offerIcons = {
+    'Course': <BookOpen className="w-6 h-6 sm:w-8 sm:h-8" />,
+    'Tool': <Telescope className="w-6 h-6 sm:w-8 sm:h-8" />,
+    'Workshop': <Group className="w-6 h-6 sm:w-8 sm:h-8" />,
+    'Mentorship': <Handshake className="w-6 h-6 sm:w-8 sm:h-8" />,
+    'Competition': <Award className="w-6 h-6 sm:w-8 sm:h-8" />,
+    'default': <Gift className="w-6 h-6 sm:w-8 sm:h-8" />
+};
+
+function getOfferIcon(category: string) {
+    return offerIcons[category as keyof typeof offerIcons] || offerIcons['default'];
+}
+
 
 export function ResultsDisplay() {
     const { careerSuggestions, formData, isLoading } = useAssessment();
@@ -96,6 +110,24 @@ export function ResultsDisplay() {
                     
                      <SectionCard icon={<CalendarDays className="w-6 h-6 sm:w-8 sm:h-8"/>} title="5-Year Career Roadmap">
                         <p className="text-muted-foreground whitespace-pre-wrap text-sm sm:text-base">{careerSuggestions.careerRoadmap}</p>
+                    </SectionCard>
+                    
+                    <SectionCard icon={<Gift className="w-6 h-6 sm:w-8 sm:h-8"/>} title="Special Student Offers">
+                        <ul className="space-y-4 text-muted-foreground text-sm sm:text-base">
+                            {careerSuggestions.specialStudentOffers.map((offer, index) => (
+                                <li key={index} className="flex items-start gap-4">
+                                    <div className="p-2 bg-primary/10 rounded-full text-primary mt-1">
+                                      {getOfferIcon(offer.category)}
+                                    </div>
+                                    <div>
+                                        <a href={offer.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground hover:text-primary hover:underline transition-colors">
+                                            {offer.title}
+                                        </a>
+                                        <p className="text-sm">{offer.description}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
                     </SectionCard>
 
                      <SectionCard icon={<Sparkles className="w-6 h-6 sm:w-8 sm:h-8"/>} title="IKIGAI Alignment">

@@ -58,6 +58,12 @@ const GenerateCareerSuggestionsOutputSchema = z.object({
     name: z.string().describe('The name of the course.'),
     url: z.string().url().describe('A URL to a free resource for the course on platforms like YouTube or Coursera.'),
   })).describe('A list of relevant courses with hyperlinks to free resources.'),
+  specialStudentOffers: z.array(z.object({
+    title: z.string().describe('The title of the offer or opportunity.'),
+    description: z.string().describe('A brief description of the offer.'),
+    url: z.string().url().describe('A URL to the offer.'),
+    category: z.enum(['Course', 'Tool', 'Workshop', 'Mentorship', 'Competition']).describe('The category of the offer.'),
+  })).describe('A list of curated free or discounted opportunities relevant to the student\'s pathway.'),
   demandForecasts: z.array(z.string()).describe('A list of demand forecasts.'),
   scholarshipOpportunities: z.array(z.string()).describe('A list of scholarship opportunities.'),
 });
@@ -103,9 +109,10 @@ Based on the student's profile below, generate a personalized career guidance re
 3.  **Step-by-Step Career Roadmap (5 years):** Outline a clear, year-by-year plan with actionable steps like courses, certifications, and internships.
 4.  **Relevant Courses with Links:** Provide a list of relevant courses. For each course, provide a name and a URL to a **free, high-quality resource** (e.g., a full course playlist on YouTube, a Coursera course with a free audit option). Prioritize free options, especially if financial capacity is 'Low'.
 5.  **Scholarship & Financial Aid Suggestions:** Conduct thorough research to provide a list of relevant scholarship categories or specific scholarships. For each, include the name and brief, helpful details or a direct URL. Focus on Indian and international scholarships applicable to the user.
-6.  **IKIGAI Alignment:** Explain how the suggested careers create a harmonious balance between what the student loves, is good at, what the world needs, and what they can be paid for.
-7.  **Motivational Closing Note:** End with an inspiring and supportive message to empower the student on their journey.
-8.  **Backward Compatibility Fields:** Also populate 'demandForecasts' and 'scholarshipOpportunities' (with just names) based on the generated content.
+6.  **Special Student Offers:** Curate a list of **free or discounted opportunities** relevant to the suggested career pathways. Include online courses, software tools, workshops, mentorship programs, or competitions. For each, provide a title, a brief description, a URL, and a category ('Course', 'Tool', 'Workshop', 'Mentorship', 'Competition').
+7.  **IKIGAI Alignment:** Explain how the suggested careers create a harmonious balance between what the student loves, is good at, what the world needs, and what they can be paid for.
+8.  **Motivational Closing Note:** End with an inspiring and supportive message to empower the student on their journey.
+9.  **Backward Compatibility Fields:** Also populate 'demandForecasts' and 'scholarshipOpportunities' (with just names) based on the generated content.
 
 Format the output strictly as a JSON object matching the GenerateCareerSuggestionsOutputSchema.
 `,
