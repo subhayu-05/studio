@@ -4,7 +4,7 @@
 import { createContext, useState, useEffect, type ReactNode, type FC } from 'react';
 import { getAuth, onAuthStateChanged, type User } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase-config';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
+import { getUserData } from '@/services/user-service';
 
 interface AuthContextType {
   user: User | null;
@@ -27,14 +27,12 @@ export const AuthProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
   useEffect(() => {
     const auth = getAuth(firebaseApp);
-    const db = getFirestore(firebaseApp);
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
       if (user) {
-        const userDoc = await getDoc(doc(db, 'users', user.uid));
-        if (userDoc.exists()) {
-          setProfile(userDoc.data());
-        }
+        // Fetch user data from our server-side function
+        const profileData = await getUserData(user.uid);
+        setProfile(profileData);
       } else {
         setProfile(null);
       }

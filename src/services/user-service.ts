@@ -8,10 +8,14 @@ const db = getFirestore(firebaseApp);
 
 export async function saveUserData(userId: string, data: any) {
   const userRef = doc(db, 'users', userId);
+  // Ensure createdAt is only set once
+  const docSnap = await getDoc(userRef);
+  const existingData = docSnap.exists() ? docSnap.data() : {};
+
   return await setDoc(userRef, {
     ...data,
     updatedAt: serverTimestamp(),
-    createdAt: data.createdAt || serverTimestamp(),
+    createdAt: existingData.createdAt || serverTimestamp(),
   }, { merge: true });
 }
 
@@ -20,7 +24,15 @@ export async function getUserData(userId: string) {
     const docSnap = await getDoc(userRef);
 
     if (docSnap.exists()) {
-        return docSnap.data();
+        const data = docSnap.data();
+        // Convert Firestore Timestamps to serializable strings if they exist
+        if (data.updatedAt) {
+          data.updatedAt = data.updatedAt.toDate().toISOString();
+        }
+        if (data.createdAt) {
+          data.createdAt = data.createdAt.toDate().toISOString();
+        }
+        return data;
     } else {
         return null;
     }
@@ -29,25 +41,29 @@ export async function getUserData(userId: string) {
 export async function getDailyTip() {
     try {
         const tipsCollection = collection(db, 'dailyTips');
-        // Firestore security rules for collection queries are restrictive.
-        // Fetching all documents and then picking one randomly on the server
-        // is more compatible with the security model than attempting a random query.
         const querySnapshot = await getDocs(tipsCollection);
         if (!querySnapshot.empty) {
             const tips = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
             const randomIndex = Math.floor(Math.random() * tips.length);
             return tips[randomIndex];
         }
-        return null;
+        // If no tips exist, create a default one.
+        // This is a failsafe for development.
+        const defaultTipRef = doc(db, 'dailyTips', 'initial-tip');
+        const defaultTip = { text: 'The secret of getting ahead is getting started.' };
+        await setDoc(defaultTipRef, defaultTip);
+        return { id: 'initial-tip', ...defaultTip };
+
     } catch (error) {
         console.error("Error fetching daily tip: ", error);
-        return null;
+        // Return a default tip on error to prevent app crash
+        return { id: 'error-tip', text: 'Embrace the journey of self-discovery. Every step forward is a victory.' };
     }
 }
 
+
 export async function getUpcomingSession(userId: string) {
      try {
-        // Querying a subcollection for sessions is more secure and scalable.
         const sessionsCollection = collection(db, 'users', userId, 'sessions');
         const q = query(
             sessionsCollection,
@@ -58,7 +74,12 @@ export async function getUpcomingSession(userId: string) {
         const querySnapshot = await getDocs(q);
         if (!querySnapshot.empty) {
             const doc = querySnapshot.docs[0];
-            return { id: doc.id, ...doc.data() };
+            const data = doc.data();
+             // Convert Firestore Timestamps to serializable strings
+            if (data.dateTime) {
+                data.dateTime = data.dateTime.toDate().toISOString();
+            }
+            return { id: doc.id, ...data };
         }
         return null;
     } catch (error) {
@@ -66,4 +87,3 @@ export async function getUpcomingSession(userId: string) {
         return null;
     }
 }
-
