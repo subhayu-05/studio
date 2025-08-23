@@ -11,7 +11,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import { getDailyTip } from '@/services/user-service';
 
-// Custom Circular Progress component
 const CircularProgress = ({ progress, size = 100, strokeWidth = 10 }: { progress: number; size?: number; strokeWidth?: number }) => {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -47,7 +46,7 @@ const CircularProgress = ({ progress, size = 100, strokeWidth = 10 }: { progress
 };
 
 
-function DashboardContent() {
+export default function DashboardPage() {
   const { formData, careerSuggestions } = useAssessment();
   const { profile } = useAuth();
   const [greeting, setGreeting] = useState('');
@@ -87,7 +86,7 @@ function DashboardContent() {
   }, [formData, profile]);
 
   const assessmentCompleted = progress >= 50;
-
+  
   return (
     <div className="container mx-auto px-4 py-8 space-y-6">
       {/* Welcome Card */}
@@ -156,7 +155,7 @@ function DashboardContent() {
                 <Lightbulb className="w-5 h-5" />
              </div>
              <CardTitle className="text-lg">Daily Motivation</CardTitle>
-          </Header>
+          </CardHeader>
           <CardContent>
              <p className="text-muted-foreground italic">
                 {dailyTip ? `"${dailyTip}"` : "Loading your daily dose of inspiration..."}
@@ -189,7 +188,7 @@ function DashboardContent() {
             <Button variant="link" asChild className="text-primary p-0 h-auto">
                 <Link href="/scholarships">View All <ChevronRight className="w-4 h-4"/></Link>
             </Button>
-          </Header>
+          </CardHeader>
           <CardContent className="p-4 border rounded-lg bg-muted/40">
              <h4 className="font-semibold">Future Leaders Grant</h4>
              <p className="text-sm text-muted-foreground mt-1">For students showing exceptional leadership potential. Covers 50% of tuition fees.</p>
@@ -198,10 +197,5 @@ function DashboardContent() {
 
     </div>
   );
-}
 
-export default function DashboardPage() {
-    return (
-        <DashboardContent />
-    )
-}
+    
