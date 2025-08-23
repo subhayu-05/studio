@@ -56,26 +56,38 @@ function ProfileSkeleton() {
 }
 
 export function ProfileDisplay() {
-    const { user, profile } = useAuth();
+    const { user } = useAuth();
     const [analysis, setAnalysis] = useState<AnalyzeUserProfileOutput | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        if (user && profile) {
+        if (user) {
             setIsLoading(true);
             getUserData(user.uid).then(userData => {
-                if (userData) {
+                if (userData && Object.keys(userData).length > 3) { // Check if profile has more than just metadata
                     analyzeUserProfile({ profileData: userData }).then(result => {
                         setAnalysis(result);
                         setIsLoading(false);
                     }).catch(err => {
                         console.error("Error analyzing profile:", err);
+                        setAnalysis(null);
                         setIsLoading(false);
                     })
+                } else {
+                    // User exists but has no assessment data
+                    setAnalysis(null);
+                    setIsLoading(false);
                 }
+            }).catch(err => {
+                console.error("Error fetching user data:", err);
+                setAnalysis(null);
+                setIsLoading(false);
             });
+        } else if (user === null) {
+            // User is logged out
+            setIsLoading(false);
         }
-    }, [user, profile]);
+    }, [user]);
 
     if (isLoading) {
         return <ProfileSkeleton />;
