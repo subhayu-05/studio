@@ -12,7 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile } from 'firebase/auth';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithRedirect, getRedirectResult, updateProfile } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase-config';
 import { Loader2, Compass } from 'lucide-react';
 import { saveUserData } from '@/services/user-service';
@@ -47,6 +47,33 @@ export default function LoginPage() {
   const [mode, setMode] = useState('login'); // 'login' or 'register'
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const auth = getAuth(firebaseApp);
+  
+  useEffect(() => {
+    const checkRedirect = async () => {
+        try {
+            setIsLoading(true);
+            const result = await getRedirectResult(auth);
+            if (result) {
+                const user = result.user;
+                await saveUserData(user.uid, {
+                    fullName: user.displayName,
+                    email: user.email,
+                });
+                toast({
+                    title: "Success!",
+                    description: "You've been logged in with Google.",
+                });
+                router.push('/dashboard');
+            }
+        } catch (error) {
+            handleAuthError(error);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+    checkRedirect();
+  }, [auth, router, toast]);
 
   useEffect(() => {
     setMode(searchParams.get('mode') === 'register' ? 'register' : 'login');
@@ -62,8 +89,6 @@ export default function LoginPage() {
       ...(mode === 'register' && { fullName: '' }),
     },
   });
-
-  const auth = getAuth(firebaseApp);
 
   const handleAuthError = (error: any) => {
     console.error("Firebase Auth Error: ", error);
@@ -84,6 +109,10 @@ export default function LoginPage() {
              case 'auth/popup-closed-by-user':
                 description = 'Google sign-in was cancelled.';
                 break;
+            case 'auth/popup-blocked':
+            case 'auth/redirect-cancelled-by-user':
+                 description = 'Google sign-in was cancelled.';
+                 break;
         }
     }
     toast({
@@ -122,23 +151,7 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     const provider = new GoogleAuthProvider();
-    try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-       await saveUserData(user.uid, {
-            fullName: user.displayName,
-            email: user.email,
-        });
-      toast({
-        title: "Success!",
-        description: "You've been logged in with Google.",
-      });
-      router.push('/dashboard');
-    } catch (error) {
-       handleAuthError(error);
-    } finally {
-       setIsGoogleLoading(false);
-    }
+    await signInWithRedirect(auth, provider);
   };
 
 
@@ -247,5 +260,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    
