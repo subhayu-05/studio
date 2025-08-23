@@ -1,9 +1,18 @@
 
+'use client';
+
 import { Header } from "@/components/common/header";
 import { Footer } from "@/components/common/footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect, useState } from "react";
 
 function PrivacyPolicyContent() {
+    const [currentDate, setCurrentDate] = useState('');
+
+    useEffect(() => {
+        setCurrentDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
+    }, []);
+
     return (
         <div className="container mx-auto px-4 py-12 max-w-4xl">
             <div className="text-center mb-12">
@@ -11,7 +20,7 @@ function PrivacyPolicyContent() {
                     Privacy Policy
                 </h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    Last Updated: {currentDate}
                 </p>
             </div>
 

@@ -1,12 +1,21 @@
 
+'use client';
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export function Footer() {
+    const [year, setYear] = useState(new Date().getFullYear());
+
+    useEffect(() => {
+        setYear(new Date().getFullYear());
+    }, []);
+
     return (
         <footer className="border-t mt-auto bg-card/50 backdrop-blur-sm w-full">
             <div className="container mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground">
                 <div className="flex flex-col sm:flex-row items-center gap-x-4 gap-y-2">
-                    <p>&copy; {new Date().getFullYear()} CareerCompass AI. All Rights Reserved.</p>
+                    <p>&copy; {year} CareerCompass AI. All Rights Reserved.</p>
                     <div className="flex gap-x-4">
                         <Link href="/about" className="hover:text-primary transition-colors">About Us</Link>
                         <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
