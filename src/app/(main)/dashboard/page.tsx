@@ -34,7 +34,7 @@ function DashboardContent() {
 
   useEffect(() => {
     const hours = new Date().getHours();
-    const displayName = profile?.fullName || 'User';
+    const displayName = profile?.fullName?.split(' ')[0] || 'User';
 
     if (hours < 12) {
       setGreeting(`Good morning, ${displayName}!`);
