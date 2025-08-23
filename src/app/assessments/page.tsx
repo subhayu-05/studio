@@ -19,14 +19,12 @@ function AssessmentsContent() {
 
 export default function AssessmentsPage() {
     return (
-        <div className="flex flex-col md:flex-row min-h-screen bg-background">
+        <div className="flex flex-col min-h-screen bg-background">
             <Header />
-            <div className="flex-1 flex flex-col">
-                <main className="flex-grow p-4 md:p-8 overflow-y-auto">
-                    <AssessmentsContent />
-                </main>
-                <Footer />
-            </div>
+            <main className="flex-grow p-4 md:p-8">
+                <AssessmentsContent />
+            </main>
+            <Footer />
         </div>
     )
 }
