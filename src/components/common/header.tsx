@@ -70,22 +70,28 @@ function NavLinks({ isMobile = false, onLinkClick, isCollapsed }: { isMobile?: b
 
 function ThemeToggle() {
     const [theme, setTheme] = useState('light');
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        const storedTheme = typeof window !== 'undefined' ? localStorage.getItem('theme') || 'light' : 'light';
+        setMounted(true);
+        const storedTheme = localStorage.getItem('theme') || 'light';
         setTheme(storedTheme);
     }, []);
 
     useEffect(() => {
-        if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-        if (typeof window !== 'undefined') {
+        if (mounted) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
             localStorage.setItem('theme', theme);
         }
-    }, [theme]);
+    }, [theme, mounted]);
+    
+    if (!mounted) {
+        return <Button variant="ghost" size="icon" disabled={true} />;
+    }
 
     const toggleTheme = () => {
         setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
