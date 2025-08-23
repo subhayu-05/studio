@@ -82,11 +82,13 @@ function DashboardContent() {
     
     setProgress(66); // Hard-coded as per screenshot request
 
-    getDailyTip().then(tip => {
-        if(tip && typeof tip.text === 'string'){
-            setDailyTip(tip.text);
-        }
-    });
+    if (profile) {
+      getDailyTip().then(tip => {
+          if(tip && typeof tip.text === 'string'){
+              setDailyTip(tip.text);
+          }
+      });
+    }
 
   }, [formData, profile]);
 
@@ -209,5 +211,3 @@ export default function DashboardPage() {
         <DashboardContent />
     )
 }
-
-    
