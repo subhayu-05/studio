@@ -32,7 +32,7 @@ const formSchema = z.object({
   skills: z.string().min(1, 'Please list your skills.'),
 });
 
-const defaultFormValues = {
+const defaultFormValues: z.infer<typeof formSchema> = {
     academicPerformance: '',
     mbtiType: '',
     physicalAbility: '',
@@ -59,9 +59,14 @@ export function AssessmentForm() {
     if (user) {
       getUserData(user.uid).then(data => {
         if (data) {
-          // Ensure all keys in defaultFormValues are present in the data from Firestore.
-          // If a key is missing in `data`, it will be initialized from `defaultFormValues`.
-          const initialData = { ...defaultFormValues, ...data };
+          // Create a new object with all keys from default values,
+          // then overwrite with data from firestore. This ensures no undefined keys.
+          const initialData = { ...defaultFormValues };
+          for (const key in defaultFormValues) {
+            if (data[key]) {
+              (initialData as any)[key] = data[key];
+            }
+          }
           form.reset(initialData);
           setFormData(initialData);
         } else {
