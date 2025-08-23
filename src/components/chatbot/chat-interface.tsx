@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from "react";
@@ -9,6 +10,7 @@ import { Bot, Loader2, Send, User } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { answerCareerQuestion } from "@/ai/flows/answer-career-questions";
+import { useAuth } from "@/hooks/use-auth";
 
 interface Message {
     role: 'user' | 'assistant' | 'loading';
@@ -16,10 +18,25 @@ interface Message {
 }
 
 export function ChatInterface() {
+    const { profile } = useAuth();
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        // Set initial message only once when the component mounts and profile is loaded
+        if (profile && messages.length === 0) {
+             const userName = profile.fullName ? profile.fullName.split(' ')[0] : 'there';
+             setMessages([
+                {
+                    role: 'assistant',
+                    content: `Hi ${userName}! I'm your AI Career Counselor. How can I help you today? Whether you have questions about specific career paths, need advice on courses, or want to practice for an interview, I'm here to assist.`
+                }
+            ]);
+        }
+    }, [profile]);
+
 
     useEffect(() => {
         if (scrollAreaRef.current) {
