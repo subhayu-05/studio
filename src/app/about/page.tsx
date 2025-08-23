@@ -65,9 +65,9 @@ function AboutContent() {
 
 export default function AboutPage() {
     return (
-        <div className="flex min-h-screen">
+        <div className="flex flex-col md:flex-row min-h-screen bg-background">
             <Header />
-            <div className="flex flex-col flex-grow">
+            <div className="flex-1 flex flex-col">
                 <main className="flex-grow p-4 md:p-8 overflow-y-auto">
                     <AboutContent />
                 </main>

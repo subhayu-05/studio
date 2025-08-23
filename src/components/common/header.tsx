@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Compass, Menu, X, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
+import { Compass, Menu, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, ChevronLeft, ChevronRight, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
@@ -23,75 +23,43 @@ const navItems = [
 function NavLinks({ isMobile = false, onLinkClick, isCollapsed }: { isMobile?: boolean, onLinkClick?: () => void, isCollapsed?: boolean }) {
   const pathname = usePathname();
 
-  const navContent = navItems.map((item) => (
-    <Button
+  const renderLink = (item: typeof navItems[0]) => (
+     <Button
       key={item.href}
       asChild
       variant={pathname === item.href ? "secondary" : "ghost"}
-      className={cn("justify-start text-base", isCollapsed && "px-2")}
+      className={cn("w-full justify-start text-base", isCollapsed && !isMobile && "px-2 justify-center")}
       onClick={onLinkClick}
     >
-      <Link
-        href={item.href}
-        className="flex items-center gap-3"
-      >
-        <item.icon className="w-5 h-5" />
-        <span className={cn(isCollapsed && !isMobile && "hidden")}>{item.label}</span>
+      <Link href={item.href} className="flex items-center gap-3">
+        <item.icon className="h-5 w-5 flex-shrink-0" />
+        <span className={cn("truncate transition-opacity", (isCollapsed && !isMobile) ? "w-0 opacity-0" : "w-auto opacity-100")}>{item.label}</span>
       </Link>
     </Button>
-  ));
+  );
 
   if (isCollapsed && !isMobile) {
     return (
-      <TooltipProvider>
-        <nav className={cn("flex flex-col gap-2", isMobile ? "items-start" : "items-stretch")}>
-        {navItems.map((item) => (
-          <Tooltip key={item.href} delayDuration={0}>
-            <TooltipTrigger asChild>
-              <Button
-                asChild
-                variant={pathname === item.href ? "secondary" : "ghost"}
-                className="justify-start text-base px-2"
-                onClick={onLinkClick}
-              >
-                <Link
-                  href={item.href}
-                  className="flex items-center gap-3"
-                >
-                  <item.icon className="w-5 h-5" />
-                   <span className="sr-only">{item.label}</span>
-                </Link>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="right" className="flex items-center gap-4">
-              {item.label}
-            </TooltipContent>
-          </Tooltip>
-        ))}
+      <TooltipProvider delayDuration={0}>
+        <nav className="flex flex-col items-start gap-2 w-full">
+          {navItems.map((item) => (
+            <Tooltip key={item.href}>
+              <TooltipTrigger asChild>
+                {renderLink(item)}
+              </TooltipTrigger>
+              <TooltipContent side="right">
+                <p>{item.label}</p>
+              </TooltipContent>
+            </Tooltip>
+          ))}
         </nav>
       </TooltipProvider>
-    )
+    );
   }
 
   return (
-    <nav className={cn("flex flex-col gap-2", isMobile ? "items-start" : "items-stretch")}>
-      {navItems.map((item) => (
-        <Button
-          key={item.href}
-          asChild
-          variant={pathname === item.href ? "secondary" : "ghost"}
-          className="justify-start text-base"
-          onClick={onLinkClick}
-        >
-          <Link
-            href={item.href}
-            className="flex items-center gap-3"
-          >
-            <item.icon className="w-5 h-5" />
-            <span>{item.label}</span>
-          </Link>
-        </Button>
-      ))}
+    <nav className="flex flex-col items-start gap-2 w-full">
+      {navItems.map(renderLink)}
     </nav>
   );
 }
@@ -170,31 +138,36 @@ export function Header() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className={cn("hidden md:flex flex-col border-r bg-card/50 backdrop-blur-sm p-4 gap-6 h-screen sticky top-0 transition-all duration-300", isCollapsed ? "w-20" : "w-72")}>
+      <aside className={cn(
+        "hidden md:flex flex-col border-r bg-card/50 backdrop-blur-sm p-4 gap-6 h-screen sticky top-0 transition-all duration-300 ease-in-out",
+        isCollapsed ? "w-20" : "w-72"
+      )}>
         <div className="relative flex items-center justify-between font-bold text-xl text-foreground">
-            <Link href="/dashboard" className={cn("flex items-center gap-2.5", isCollapsed && "w-full justify-center")}>
-                <Compass className="h-7 w-7 text-primary" />
-                <span className={cn("transition-opacity", isCollapsed ? "opacity-0 w-0" : "opacity-100")}>CareerCompass</span>
+            <Link href="/dashboard" className={cn("flex items-center gap-2.5 min-w-0", isCollapsed && "w-full justify-center")}>
+                <Compass className="h-7 w-7 text-primary flex-shrink-0" />
+                <span className={cn("transition-opacity whitespace-nowrap", isCollapsed ? "opacity-0 w-0" : "opacity-100")}>CareerCompass</span>
             </Link>
-            <Button variant="ghost" size="icon" className={cn("transition-all", isCollapsed ? "opacity-0" : "opacity-100")} onClick={() => setIsCollapsed(true)}>
+            <Button variant="ghost" size="icon" className={cn("absolute right-0 transition-opacity duration-300", isCollapsed ? "opacity-0" : "opacity-100")} onClick={() => setIsCollapsed(true)}>
                 <ChevronLeft />
             </Button>
-             <Button variant="ghost" size="icon" className={cn("absolute right-1/2 translate-x-1/2 transition-all", isCollapsed ? "opacity-100" : "opacity-0")} onClick={() => setIsCollapsed(false)}>
+             <Button variant="ghost" size="icon" className={cn("absolute right-1/2 translate-x-1/2 transition-opacity duration-300", isCollapsed ? "opacity-100" : "opacity-0")} onClick={() => setIsCollapsed(false)}>
                 <ChevronRight />
             </Button>
         </div>
+
         <NavLinks isCollapsed={isCollapsed} />
+        
         <div className="mt-auto space-y-4">
-             <div className={cn("flex items-center", isCollapsed ? "justify-center" : "justify-between")}>
+             <div className={cn("flex items-center transition-all", isCollapsed ? "justify-center" : "justify-between")}>
                 <ThemeToggle />
-                {!isCollapsed && <UserProfile />}
+                <div className={cn("transition-opacity", isCollapsed ? "opacity-0 w-0" : "opacity-100")}>
+                    <UserProfile />
+                </div>
             </div>
-             <Button asChild className={cn("w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300")}>
-              <Link href="/get-started">
-                <span className={cn(isCollapsed && "hidden")}>Get Started</span>
-                 <span className={cn(!isCollapsed && "hidden")}>
-                    <ChevronRight className="h-5 w-5" />
-                 </span>
+             <Button asChild className={cn("w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden")}>
+              <Link href="/get-started" className="flex items-center justify-center">
+                <span className={cn("truncate", isCollapsed && "hidden")}>Get Started</span>
+                 <ChevronRight className={cn("h-5 w-5", !isCollapsed && "hidden")} />
               </Link>
             </Button>
         </div>
@@ -202,7 +175,7 @@ export function Header() {
 
       {/* Mobile Header */}
       <header className="md:hidden sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">
-        <div className="container flex h-16 items-center justify-between">
+        <div className="container flex h-16 items-center justify-between px-4">
           <Link href="/dashboard" className="flex items-center gap-2">
             <Compass className="h-6 w-6 text-primary" />
             <span className="font-bold">CareerCompass</span>
