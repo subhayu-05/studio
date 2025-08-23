@@ -32,6 +32,18 @@ const formSchema = z.object({
   skills: z.string().min(1, 'Please list your skills.'),
 });
 
+const defaultFormValues = {
+    academicPerformance: '',
+    mbtiType: '',
+    physicalAbility: '',
+    hostelPreference: '',
+    financialCapacity: '',
+    interests: '',
+    values: '',
+    passions: '',
+    skills: '',
+};
+
 export function AssessmentForm() {
   const router = useRouter();
   const { toast } = useToast();
@@ -40,25 +52,16 @@ export function AssessmentForm() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      academicPerformance: '',
-      mbtiType: '',
-      physicalAbility: '',
-      hostelPreference: '',
-      financialCapacity: '',
-      interests: '',
-      values: '',
-      passions: '',
-      skills: '',
-    },
+    defaultValues: defaultFormValues,
   });
 
   useEffect(() => {
     if (user) {
       getUserData(user.uid).then(data => {
         if (data) {
-          form.reset(data);
-          setFormData(data);
+          const mergedData = { ...defaultFormValues, ...data };
+          form.reset(mergedData);
+          setFormData(mergedData);
         }
       });
     }
