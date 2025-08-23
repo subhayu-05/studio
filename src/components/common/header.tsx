@@ -7,7 +7,7 @@ import { Compass, Menu, Sun, Moon, LayoutDashboard, ClipboardList, GraduationCap
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
-import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '../ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
@@ -205,23 +205,26 @@ export function Header() {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-sm bg-background/95 backdrop-blur-xl p-0">
-                 <div className="flex flex-col h-full">
-                    <div className="p-4 border-b">
+              <SheetContent side="right" className="w-full max-w-sm bg-background/95 backdrop-blur-xl p-0 flex flex-col">
+                  <SheetHeader className="p-4 border-b text-left">
+                    <SheetTitle>
                         <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg" onClick={() => setIsMobileMenuOpen(false)}>
-                          <Compass className="h-6 w-6 text-primary" />
-                          <span>CareerCompass</span>
+                            <Compass className="h-6 w-6 text-primary" />
+                            <span>CareerCompass</span>
                         </Link>
-                    </div>
-                    <div className="flex-grow p-4">
-                      <NavLinks isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
-                    </div>
-                     <div className="p-4 border-t">
-                          <Button asChild className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
-                              <Link href="/get-started" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
-                          </Button>
-                      </div>
+                    </SheetTitle>
+                    <SheetDescription>
+                        Navigate your career path with ease. Access all your tools and resources from here.
+                    </SheetDescription>
+                  </SheetHeader>
+                  <div className="flex-grow p-4">
+                    <NavLinks isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
                   </div>
+                   <div className="p-4 border-t mt-auto">
+                        <Button asChild className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
+                            <Link href="/get-started" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
+                        </Button>
+                    </div>
               </SheetContent>
             </Sheet>
           </div>
