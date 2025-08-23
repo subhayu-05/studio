@@ -17,8 +17,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useAuth } from '@/hooks/use-auth';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { getUserData, saveUserData } from '@/services/user-service';
+import { Skeleton } from '../ui/skeleton';
 
 const formSchema = z.object({
   academicPerformance: z.string().min(1, 'Academic performance is required.'),
@@ -44,11 +45,35 @@ const defaultFormValues: z.infer<typeof formSchema> = {
     skills: '',
 };
 
+function FormSkeleton() {
+    return (
+        <Card className="shadow-lg bg-card/50 backdrop-blur-lg border-border/20">
+            <CardContent className="p-8 space-y-8">
+                <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-2"><Skeleton className="h-5 w-32" /><Skeleton className="h-10 w-full" /></div>
+                    <div className="space-y-2"><Skeleton className="h-5 w-32" /><Skeleton className="h-10 w-full" /></div>
+                    <div className="space-y-2"><Skeleton className="h-5 w-32" /><Skeleton className="h-10 w-full" /></div>
+                    <div className="space-y-2"><Skeleton className="h-5 w-32" /><Skeleton className="h-10 w-full" /></div>
+                </div>
+                <div className="space-y-2"><Skeleton className="h-5 w-48" /><Skeleton className="h-20 w-full" /></div>
+                <div className="grid md:grid-cols-2 gap-8">
+                     <div className="space-y-2"><Skeleton className="h-5 w-32" /><Skeleton className="h-20 w-full" /></div>
+                     <div className="space-y-2"><Skeleton className="h-5 w-32" /><Skeleton className="h-20 w-full" /></div>
+                </div>
+                 <div className="flex justify-end pt-8">
+                    <Skeleton className="h-12 w-64" />
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
+
 export function AssessmentForm() {
   const router = useRouter();
   const { toast } = useToast();
-  const { setFormData, setCareerSuggestions, setIsLoading, isLoading } = useAssessment();
+  const { setFormData, setCareerSuggestions, setIsLoading: setGlobalIsLoading, isLoading: isGlobalLoading } = useAssessment();
   const { user } = useAuth();
+  const [isFormLoading, setIsFormLoading] = useState(true);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,8 +84,6 @@ export function AssessmentForm() {
     if (user) {
       getUserData(user.uid).then(data => {
         if (data) {
-          // Create a new object with all keys from default values,
-          // then overwrite with data from firestore. This ensures no undefined keys.
           const initialData = { ...defaultFormValues };
           for (const key in defaultFormValues) {
             if (data[key]) {
@@ -70,11 +93,14 @@ export function AssessmentForm() {
           form.reset(initialData);
           setFormData(initialData);
         } else {
-          // If no data is found, reset with default empty values.
           form.reset(defaultFormValues);
           setFormData(defaultFormValues);
         }
+        setIsFormLoading(false);
       });
+    } else if (user === null) {
+      // Handle the case where the user is logged out
+      setIsFormLoading(false);
     }
   }, [user, form, setFormData]);
 
@@ -89,11 +115,11 @@ export function AssessmentForm() {
       return;
     }
 
-    setIsLoading(true);
+    setGlobalIsLoading(true);
     setFormData(values);
 
     try {
-      await saveUserData(user.uid, { ...values, email: user.email! });
+      await saveUserData(user.uid, { ...values });
       const results = await generateCareerSuggestions(values);
       setCareerSuggestions(results);
       
@@ -110,8 +136,12 @@ export function AssessmentForm() {
         description: "Failed to generate suggestions. Please try again.",
       });
     } finally {
-      setIsLoading(false);
+      setGlobalIsLoading(false);
     }
+  }
+
+  if (isFormLoading) {
+    return <FormSkeleton />;
   }
 
   return (
@@ -126,7 +156,7 @@ export function AssessmentForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Academic Performance</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger><SelectValue placeholder="Select your academic level" /></SelectTrigger>
                       </FormControl>
@@ -161,7 +191,7 @@ export function AssessmentForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Hostel Preference</FormLabel>
-                     <Select onValueChange={field.onChange} value={field.value}>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger><SelectValue placeholder="Do you prefer to stay in a hostel?" /></SelectTrigger>
                       </FormControl>
@@ -181,7 +211,7 @@ export function AssessmentForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Financial Capacity for Education</FormLabel>
-                     <Select onValueChange={field.onChange} value={field.value}>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger><SelectValue placeholder="Select your financial capacity" /></SelectTrigger>
                       </FormControl>
@@ -262,8 +292,8 @@ export function AssessmentForm() {
             </div>
 
             <div className="flex justify-end pt-8">
-              <Button type="submit" size="lg" disabled={isLoading} className="font-semibold text-lg bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300">
-                {isLoading ? (
+              <Button type="submit" size="lg" disabled={isGlobalLoading} className="font-semibold text-lg bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300">
+                {isGlobalLoading ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     Generating Your Future...
@@ -282,3 +312,5 @@ export function AssessmentForm() {
     </Card>
   );
 }
+
+    
