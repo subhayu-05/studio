@@ -15,6 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/profile', label: 'My Profile', icon: User },
   { href: '/assessments', label: 'My Assessments', icon: ClipboardList },
   { href: '/careers', label: 'Full Pathway', icon: GraduationCap },
   { href: '/scholarships', label: 'Scholarships', icon: School },

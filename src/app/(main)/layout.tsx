@@ -30,6 +30,8 @@ export default function MainLayout({
   }
 
   if (!isLoggedIn) {
+    // Return null to prevent rendering the layout for unauthenticated users,
+    // as they will be redirected.
     return null;
   }
 
@@ -38,7 +40,7 @@ export default function MainLayout({
       <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
       <div className="flex-1 flex flex-col md:pl-64">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <main className="flex-grow p-4 md:p-8 overflow-y-auto">
+        <main className="flex-grow overflow-y-auto">
             {children}
         </main>
       </div>

@@ -51,7 +51,7 @@ function ThemeToggle() {
 }
 
 
-function UserProfile() {
+function UserProfileDropdown() {
     const router = useRouter();
     const { user, profile } = useAuth();
     const auth = getAuth(firebaseApp);
@@ -84,7 +84,7 @@ function UserProfile() {
                     </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                 <DropdownMenuItem onClick={() => router.push('/assessments')}>
+                 <DropdownMenuItem onClick={() => router.push('/profile')}>
                     <User className="mr-2 h-4 w-4" />
                     <span>Profile</span>
                 </DropdownMenuItem>
@@ -100,8 +100,30 @@ function UserProfile() {
 export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
   const { user } = useAuth();
 
-  if (!user) return null;
+  // Return a slimmed-down header for unauthenticated pages
+  if (!user) {
+    return (
+      <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
+        <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center gap-2">
+            <Compass className="h-8 w-8 text-primary" />
+            <span className="font-bold text-xl">CareerCompass AI</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button variant="ghost" asChild>
+              <Link href="/login">Login</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/login?mode=register">Get Started</Link>
+            </Button>
+          </div>
+        </div>
+      </header>
+    );
+  }
 
+  // Full header for authenticated users inside the dashboard
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b bg-background px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
         <Button variant="ghost" size="icon" className="md:hidden" onClick={onMenuClick}>
@@ -111,7 +133,7 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
         <div className="flex flex-1 justify-end gap-x-4 self-stretch lg:gap-x-6">
             <div className="flex items-center gap-x-2">
                 <ThemeToggle />
-                <UserProfile />
+                <UserProfileDropdown />
             </div>
         </div>
     </header>

@@ -52,7 +52,8 @@ export default function LoginPage() {
   useEffect(() => {
     const checkRedirect = async () => {
         try {
-            setIsLoading(true);
+            // Set loading true for Google redirect flow
+            setIsGoogleLoading(true);
             const result = await getRedirectResult(auth);
             if (result) {
                 const user = result.user;
@@ -69,7 +70,8 @@ export default function LoginPage() {
         } catch (error) {
             handleAuthError(error);
         } finally {
-            setIsLoading(false);
+            // Stop loading only after check is complete
+            setIsGoogleLoading(false);
         }
     }
     checkRedirect();
@@ -107,12 +109,15 @@ export default function LoginPage() {
                 description = 'The password is too weak. Please choose a stronger one.';
                 break;
              case 'auth/popup-closed-by-user':
+             case 'auth/redirect-cancelled-by-user':
                 description = 'Google sign-in was cancelled.';
                 break;
             case 'auth/popup-blocked':
-            case 'auth/redirect-cancelled-by-user':
-                 description = 'Google sign-in was cancelled.';
+                 description = 'Please enable pop-ups for this site to sign in with Google.';
                  break;
+            case 'auth/unauthorized-domain':
+                description = 'This domain is not authorized for Google sign-in. Please contact support.';
+                break;
         }
     }
     toast({
