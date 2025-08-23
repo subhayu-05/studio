@@ -73,14 +73,8 @@ function DashboardContent() {
     if (formData && Object.values(formData).some(v => v)) completed++; // If any form data exists
     
     let calculatedProgress = (completed / total) * 100;
-    // For demo purposes, let's set it to 66 if assessment is not done
-    if (completed === 1) {
-        calculatedProgress = 50;
-    } else if (completed > 1) {
-        calculatedProgress = 100;
-    }
     
-    setProgress(66); // Hard-coded as per screenshot request
+    setProgress(calculatedProgress);
 
     if (profile) {
       getDailyTip().then(tip => {
@@ -162,7 +156,7 @@ function DashboardContent() {
                 <Lightbulb className="w-5 h-5" />
              </div>
              <CardTitle className="text-lg">Daily Motivation</CardTitle>
-          </CardHeader>
+          </Header>
           <CardContent>
              <p className="text-muted-foreground italic">
                 {dailyTip ? `"${dailyTip}"` : "Loading your daily dose of inspiration..."}
@@ -195,7 +189,7 @@ function DashboardContent() {
             <Button variant="link" asChild className="text-primary p-0 h-auto">
                 <Link href="/scholarships">View All <ChevronRight className="w-4 h-4"/></Link>
             </Button>
-          </CardHeader>
+          </Header>
           <CardContent className="p-4 border rounded-lg bg-muted/40">
              <h4 className="font-semibold">Future Leaders Grant</h4>
              <p className="text-sm text-muted-foreground mt-1">For students showing exceptional leadership potential. Covers 50% of tuition fees.</p>
