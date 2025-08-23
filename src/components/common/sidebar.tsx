@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Compass, LayoutDashboard, ClipboardList, GraduationCap, School, MessageSquare, X, LogOut, User, Sparkles, Settings, HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Sheet, SheetContent } from '../ui/sheet';
+import { Sheet, SheetContent, SheetTitle } from '../ui/sheet';
 import { useAuth } from '@/hooks/use-auth';
 import { getAuth, signOut } from 'firebase/auth';
 import { firebaseApp } from '@/lib/firebase-config';
@@ -124,6 +124,7 @@ export function Sidebar({ isOpen, setIsOpen }: { isOpen: boolean, setIsOpen: (op
             {/* Mobile Sidebar */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
                 <SheetContent side="left" className="p-0 w-64 md:hidden">
+                    <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                     {content}
                 </SheetContent>
             </Sheet>
