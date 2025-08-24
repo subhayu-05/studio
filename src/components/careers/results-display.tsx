@@ -148,13 +148,16 @@ export function ResultsDisplay() {
                    <IkigaiVisualization />
 
                     <SectionCard icon={<BookOpen className="w-6 h-6 sm:w-8 sm:h-8"/>} title="Relevant Courses">
-                        <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
+                         <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
                             {careerSuggestions.relevantCourses.map((course, index) => (
                                 <li key={index} className="flex items-start gap-3">
                                     <LinkIcon className="w-4 h-4 mt-1 text-primary flex-shrink-0" />
-                                    <a href={course.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline transition-colors">
-                                        {course.name}
-                                    </a>
+                                    <div>
+                                        <a href={course.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline transition-colors">
+                                            {course.name}
+                                        </a>
+                                        {course.details && <p className="text-xs text-muted-foreground">{course.details}</p>}
+                                    </div>
                                 </li>
                             ))}
                         </ul>
